@@ -330,7 +330,7 @@ export default function PartnerMenus() {
 
   return (
     <div className="w-full max-w-6xl mx-auto px-4 md:px-6 lg:px-8 py-5 md:py-8 space-y-5">
-      <div className="flex items-center justify-between gap-3">
+      <header className="flex items-center justify-between gap-3">
         <div>
           <h1 className="text-xl md:text-2xl font-black text-navy tracking-tight">
             Kelola Menu
@@ -348,7 +348,7 @@ export default function PartnerMenus() {
           <Plus className="w-4 h-4" />
           <span>Tambah Menu</span>
         </button>
-      </div>
+      </header>
 
       {error && (
         <div className="p-3.5 rounded-2xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-medium flex items-center gap-2">
@@ -372,12 +372,12 @@ export default function PartnerMenus() {
           </p>
         </div>
       ) : (
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+        <ul className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
           {menus.map((menu) => (
-            <div
-              key={menu.id}
-              className="bg-white rounded-2xl p-4 shadow-xs border border-slate-100 flex gap-3.5 items-start"
-            >
+            <li key={menu.id}>
+              <article
+                className="h-full bg-white rounded-2xl p-4 shadow-xs border border-slate-100 flex gap-3.5 items-start"
+              >
               <div className="w-20 h-20 rounded-xl bg-slate-100 overflow-hidden shrink-0 flex items-center justify-center">
                 {menu.image_path ? (
                   <img
@@ -445,14 +445,19 @@ export default function PartnerMenus() {
                   </div>
                 </div>
               </div>
-            </div>
+              </article>
+            </li>
           ))}
-        </div>
+        </ul>
       )}
 
       {/* Modal Tambah / Edit Menu */}
       {modalOpen && (
-        <div className="fixed inset-0 z-50 bg-navy/50 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
+        <div
+          role="dialog"
+          aria-modal="true"
+          className="fixed inset-0 z-50 bg-navy/50 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4"
+        >
           <div className="bg-white w-full sm:max-w-lg rounded-t-3xl sm:rounded-3xl max-h-[90dvh] overflow-y-auto p-5 md:p-6 space-y-4 shadow-xl">
             <div className="flex items-center justify-between">
               <h2 className="text-lg font-black text-navy">
@@ -461,6 +466,7 @@ export default function PartnerMenus() {
               <button
                 type="button"
                 onClick={() => setModalOpen(false)}
+                aria-label="Tutup modal"
                 className="p-1.5 rounded-xl hover:bg-slate-100 text-navy/60 cursor-pointer"
               >
                 <X className="w-5 h-5" />
@@ -475,10 +481,14 @@ export default function PartnerMenus() {
 
             <form onSubmit={handleSaveMenu} className="space-y-3.5">
               <div>
-                <label className="block text-xs font-semibold text-navy mb-1">
+                <label
+                  htmlFor="partner-menu-name"
+                  className="block text-xs font-semibold text-navy mb-1"
+                >
                   Nama Menu
                 </label>
                 <input
+                  id="partner-menu-name"
                   type="text"
                   required
                   value={name}
@@ -493,10 +503,14 @@ export default function PartnerMenus() {
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-semibold text-navy mb-1">
+                  <label
+                    htmlFor="partner-menu-price"
+                    className="block text-xs font-semibold text-navy mb-1"
+                  >
                     Harga (Rp)
                   </label>
                   <input
+                    id="partner-menu-price"
                     type="number"
                     min={1000}
                     step={500}
@@ -512,10 +526,14 @@ export default function PartnerMenus() {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-navy mb-1">
+                  <label
+                    htmlFor="partner-menu-category"
+                    className="block text-xs font-semibold text-navy mb-1"
+                  >
                     Kategori
                   </label>
                   <select
+                    id="partner-menu-category"
                     required
                     value={categoryId}
                     onChange={(e) => setCategoryId(e.target.value)}
@@ -535,10 +553,14 @@ export default function PartnerMenus() {
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-navy mb-1">
+                <label
+                  htmlFor="partner-menu-description"
+                  className="block text-xs font-semibold text-navy mb-1"
+                >
                   Deskripsi (Opsional)
                 </label>
                 <textarea
+                  id="partner-menu-description"
                   rows={2}
                   value={description}
                   onChange={(e) => setDescription(e.target.value)}
@@ -551,9 +573,9 @@ export default function PartnerMenus() {
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-navy mb-1">
+                <p className="block text-xs font-semibold text-navy mb-1">
                   Foto Menu (JPEG/PNG/WebP, maks. 2MB)
-                </label>
+                </p>
                 <label className="flex items-center gap-3 p-3 rounded-xl border border-dashed border-slate-300 hover:border-primary cursor-pointer bg-slate-50/70">
                   {imagePreview ? (
                     <img
@@ -593,6 +615,7 @@ export default function PartnerMenus() {
                     value={addonGroupTitle}
                     onChange={(e) => setAddonGroupTitle(e.target.value)}
                     placeholder="Grup (mis: Topping)"
+                    aria-label="Nama grup add-on"
                     className="px-3 py-2 rounded-lg border border-slate-200 bg-white text-xs"
                   />
                   <select
@@ -600,6 +623,7 @@ export default function PartnerMenus() {
                     onChange={(e) =>
                       setAddonType(e.target.value as "single" | "multiple")
                     }
+                    aria-label="Tipe pilihan add-on"
                     className="px-3 py-2 rounded-lg border border-slate-200 bg-white text-xs"
                   >
                     <option value="multiple">Pilih Banyak</option>
@@ -612,6 +636,7 @@ export default function PartnerMenus() {
                     value={addonOptionName}
                     onChange={(e) => setAddonOptionName(e.target.value)}
                     placeholder="Nama opsi (mis: Telur Ceplok)"
+                    aria-label="Nama opsi add-on"
                     className="flex-1 px-3 py-2 rounded-lg border border-slate-200 bg-white text-xs"
                   />
                   <input
@@ -620,12 +645,14 @@ export default function PartnerMenus() {
                     value={addonPrice}
                     onChange={(e) => setAddonPrice(e.target.value)}
                     placeholder="Harga"
+                    aria-label="Harga tambahan add-on"
                     className="w-24 px-3 py-2 rounded-lg border border-slate-200 bg-white text-xs"
                   />
                   <button
                     type="button"
                     disabled={addonBusy || !addonOptionName.trim()}
                     onClick={handleAddAddon}
+                    aria-label="Tambah add-on"
                     className="px-3 py-2 rounded-lg bg-navy text-white text-xs font-bold disabled:opacity-50 cursor-pointer"
                   >
                     +
@@ -706,7 +733,11 @@ export default function PartnerMenus() {
 
       {/* Modal Konfirmasi Hapus */}
       {deleteTarget && (
-        <div className="fixed inset-0 z-50 bg-navy/50 backdrop-blur-xs flex items-center justify-center p-4">
+        <div
+          role="dialog"
+          aria-modal="true"
+          className="fixed inset-0 z-50 bg-navy/50 backdrop-blur-xs flex items-center justify-center p-4"
+        >
           <div className="bg-white rounded-3xl max-w-sm w-full p-6 space-y-4 shadow-xl text-center">
             <h3 className="text-lg font-bold text-navy">Hapus Menu?</h3>
             <p className="text-xs text-navy/70">

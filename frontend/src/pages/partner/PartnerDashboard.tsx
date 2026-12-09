@@ -123,7 +123,7 @@ export default function PartnerDashboard() {
   return (
     <div className="w-full max-w-6xl mx-auto px-4 md:px-6 lg:px-8 py-5 md:py-8 space-y-6">
       {/* Header & Saklar Buka/Tutup Warung */}
-      <div className="bg-gradient-to-r from-primary via-primary to-blue-bright text-white rounded-3xl p-5 md:p-7 shadow-md flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <header className="bg-gradient-to-r from-primary via-primary to-blue-bright text-white rounded-3xl p-5 md:p-7 shadow-md flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <span className="text-[11px] font-bold uppercase tracking-wider text-lime block mb-1">
             Ringkasan Warung
@@ -153,7 +153,7 @@ export default function PartnerDashboard() {
           )}
           <span>{warung?.is_open ? "Warung Buka" : "Warung Tutup"}</span>
         </button>
-      </div>
+      </header>
 
       {error && (
         <div className="p-3.5 rounded-2xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-medium flex items-center justify-between gap-3">
@@ -180,43 +180,46 @@ export default function PartnerDashboard() {
           ))}
         </div>
       ) : (
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
-          <div className="bg-white rounded-2xl p-5 shadow-xs border border-slate-100 flex items-center gap-4">
+        <section
+          aria-label="Statistik Warung"
+          className="grid grid-cols-1 sm:grid-cols-3 gap-3.5"
+        >
+          <article className="bg-white rounded-2xl p-5 shadow-xs border border-slate-100 flex items-center gap-4">
             <div className="w-11 h-11 rounded-2xl bg-blue-50 text-primary flex items-center justify-center shrink-0">
               <ShoppingBag className="w-5 h-5" />
             </div>
             <div>
-              <p className="text-xs text-navy/60 font-medium">Pesanan Hari Ini</p>
+              <h2 className="text-xs text-navy/60 font-medium">Pesanan Hari Ini</h2>
               <p className="text-2xl font-black text-navy mt-0.5">
                 {stats?.orders_today ?? 0}
               </p>
             </div>
-          </div>
+          </article>
 
-          <div className="bg-white rounded-2xl p-5 shadow-xs border border-slate-100 flex items-center gap-4">
+          <article className="bg-white rounded-2xl p-5 shadow-xs border border-slate-100 flex items-center gap-4">
             <div className="w-11 h-11 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
               <TrendingUp className="w-5 h-5" />
             </div>
             <div>
-              <p className="text-xs text-navy/60 font-medium">Pendapatan Hari Ini</p>
+              <h2 className="text-xs text-navy/60 font-medium">Pendapatan Hari Ini</h2>
               <p className="text-2xl font-black text-emerald-600 mt-0.5">
                 {formatRupiah(stats?.revenue_today ?? 0)}
               </p>
             </div>
-          </div>
+          </article>
 
-          <div className="bg-white rounded-2xl p-5 shadow-xs border border-slate-100 flex items-center gap-4">
+          <article className="bg-white rounded-2xl p-5 shadow-xs border border-slate-100 flex items-center gap-4">
             <div className="w-11 h-11 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center shrink-0">
               <Wallet className="w-5 h-5" />
             </div>
             <div>
-              <p className="text-xs text-navy/60 font-medium">Saldo Tersedia</p>
+              <h2 className="text-xs text-navy/60 font-medium">Saldo Tersedia</h2>
               <p className="text-2xl font-black text-navy mt-0.5">
                 {formatRupiah(stats?.available_balance ?? 0)}
               </p>
             </div>
-          </div>
-        </div>
+          </article>
+        </section>
       )}
 
       {/* Daftar Pesanan Masuk Terbaru */}
@@ -249,9 +252,9 @@ export default function PartnerDashboard() {
             </p>
           </div>
         ) : (
-          <div className="space-y-3">
+          <ul className="space-y-3">
             {recentOrders.map((ord) => (
-              <div
+              <li
                 key={ord.id}
                 className="border border-slate-200/80 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
               >
@@ -288,9 +291,9 @@ export default function PartnerDashboard() {
                   )}
                   <span>Tandai siap diambil</span>
                 </button>
-              </div>
+              </li>
             ))}
-          </div>
+          </ul>
         )}
       </section>
     </div>
