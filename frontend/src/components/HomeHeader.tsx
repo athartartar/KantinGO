@@ -18,7 +18,7 @@ export default function HomeHeader({
 }: HomeHeaderProps) {
   const { user: userStore } = useUser();
   const effectiveUser: UserProfile = user || {
-    id: userStore.id,
+    id: userStore.id || "",
     name: userStore.nama || "Pengguna",
     points: userStore.poin ?? 0,
     email: userStore.email,
