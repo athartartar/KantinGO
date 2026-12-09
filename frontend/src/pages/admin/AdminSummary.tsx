@@ -67,7 +67,7 @@ export default function AdminSummary() {
 
   return (
     <div className="space-y-5">
-      <div className="flex items-center justify-between gap-3">
+      <header className="flex items-center justify-between gap-3">
         <div>
           <h1 className="text-lg sm:text-xl font-bold text-slate-900">Ringkasan Platform</h1>
           <p className="text-xs sm:text-sm text-slate-500">
@@ -82,31 +82,34 @@ export default function AdminSummary() {
           <RefreshCw className="w-3.5 h-3.5" />
           <span>Muat Ulang</span>
         </button>
-      </div>
+      </header>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <div className="bg-white rounded-2xl border border-slate-200 p-5 space-y-2 shadow-sm">
-          <div className="flex items-center gap-2 text-xs font-semibold text-slate-500">
+      <section
+        aria-label="Ringkasan Keuangan Platform"
+        className="grid grid-cols-1 sm:grid-cols-2 gap-4"
+      >
+        <article className="bg-white rounded-2xl border border-slate-200 p-5 space-y-2 shadow-sm">
+          <h2 className="flex items-center gap-2 text-xs font-semibold text-slate-500">
             <Wallet className="w-4 h-4 text-primary" />
             <span>Saldo Platform</span>
-          </div>
+          </h2>
           <p className="text-2xl font-bold text-slate-900">{formatRupiah(platformBalance)}</p>
-        </div>
+        </article>
 
-        <div className="bg-white rounded-2xl border border-slate-200 p-5 space-y-2 shadow-sm">
-          <div className="flex items-center gap-2 text-xs font-semibold text-slate-500">
+        <article className="bg-white rounded-2xl border border-slate-200 p-5 space-y-2 shadow-sm">
+          <h2 className="flex items-center gap-2 text-xs font-semibold text-slate-500">
             <Wallet className="w-4 h-4 text-emerald-600" />
             <span>Total Pencairan</span>
-          </div>
+          </h2>
           <p className="text-2xl font-bold text-slate-900">{formatRupiah(totalPayouts)}</p>
-        </div>
-      </div>
+        </article>
+      </section>
 
-      <div className="bg-white rounded-2xl border border-slate-200 p-5 space-y-4 shadow-sm">
-        <div className="flex items-center gap-2 text-sm font-bold text-slate-900">
+      <section className="bg-white rounded-2xl border border-slate-200 p-5 space-y-4 shadow-sm">
+        <h2 className="flex items-center gap-2 text-sm font-bold text-slate-900">
           <Store className="w-4 h-4 text-primary" />
           <span>Jumlah Mitra per Status</span>
-        </div>
+        </h2>
         <div className="grid grid-cols-3 gap-3">
           <div className="rounded-xl bg-amber-50 border border-amber-100 p-3 text-center">
             <p className="text-xs font-medium text-amber-700">Pending</p>
@@ -121,7 +124,7 @@ export default function AdminSummary() {
             <p className="text-xl font-bold text-red-900 mt-1">{counts.rejected}</p>
           </div>
         </div>
-      </div>
+      </section>
     </div>
   );
 }
