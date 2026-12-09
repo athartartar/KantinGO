@@ -43,7 +43,11 @@ export default function Search() {
       <PageHeader title="Pencarian" backTo="/" />
 
       {/* Input Pencarian Realtime */}
-      <div className="relative w-full max-w-2xl mx-auto">
+      <form
+        role="search"
+        onSubmit={(e) => e.preventDefault()}
+        className="relative w-full max-w-2xl mx-auto"
+      >
         <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-navy/40">
           <SearchIcon className="w-5 h-5" aria-hidden="true" />
         </div>
@@ -52,6 +56,7 @@ export default function Search() {
           value={query}
           onChange={(e) => handleQueryChange(e.target.value)}
           placeholder="Cari menu favorit atau warung kantin..."
+          aria-label="Cari menu favorit atau warung kantin"
           autoFocus
           className="w-full pl-11 pr-11 py-3.5 bg-white border border-blue-100 rounded-full text-sm md:text-base text-navy placeholder:text-navy/40 shadow-soft focus:outline-hidden focus:ring-2 focus:ring-primary focus:border-transparent transition-all"
         />
@@ -65,7 +70,7 @@ export default function Search() {
             <X className="w-5 h-5" />
           </button>
         )}
-      </div>
+      </form>
 
       {/* Konten Hasil Pencarian */}
       {isSearching ? (
@@ -87,29 +92,31 @@ export default function Search() {
                   </h2>
                 </div>
 
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                <ul className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                   {matchingMenus.map((menu) => (
-                    <MenuCard
-                      key={menu.id}
-                      menu={menu}
-                      to={`/warung/${menu.warungId}/menu/${menu.id}`}
-                      onAdd={(m) => {
-                        const warung = matchingWarungs.find((w) => String(w.id) === String(m.warungId));
-                        addItem(
-                          {
-                            menuId: m.id,
-                            warungId: m.warungId,
-                            jumlah: 1,
-                            addOns: [],
-                            hargaSatuan: m.harga,
-                            menu: m,
-                          },
-                          warung?.nama || warung?.name || m.canteenName
-                        );
-                      }}
-                    />
+                    <li key={menu.id}>
+                      <MenuCard
+                        menu={menu}
+                        className="h-full"
+                        to={`/warung/${menu.warungId}/menu/${menu.id}`}
+                        onAdd={(m) => {
+                          const warung = matchingWarungs.find((w) => String(w.id) === String(m.warungId));
+                          addItem(
+                            {
+                              menuId: m.id,
+                              warungId: m.warungId,
+                              jumlah: 1,
+                              addOns: [],
+                              hargaSatuan: m.harga,
+                              menu: m,
+                            },
+                            warung?.nama || warung?.name || m.canteenName
+                          );
+                        }}
+                      />
+                    </li>
                   ))}
-                </div>
+                </ul>
               </section>
             )}
 
@@ -123,11 +130,13 @@ export default function Search() {
                   </h2>
                 </div>
 
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
+                <ul className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
                   {matchingWarungs.map((warung) => (
-                    <WarungCard key={warung.id} warung={warung} />
+                    <li key={warung.id}>
+                      <WarungCard warung={warung} className="h-full" />
+                    </li>
                   ))}
-                </div>
+                </ul>
               </section>
             )}
           </div>
@@ -138,9 +147,9 @@ export default function Search() {
               <SearchX className="w-8 h-8 stroke-[2]" aria-hidden="true" />
             </div>
             <div className="space-y-1">
-              <h3 className="text-lg font-bold text-navy">
+              <h2 className="text-lg font-bold text-navy">
                 Menu atau warung tidak ditemukan
-              </h3>
+              </h2>
               <p className="text-sm text-navy/60">
                 Tidak ada menu atau warung yang cocok dengan kata kunci &quot;{query}&quot;. Silakan coba kata kunci lain.
               </p>
@@ -151,18 +160,19 @@ export default function Search() {
         /* Rekomendasi Awal Pencarian */
         <div className="text-center py-10 space-y-4 text-navy/60">
           <p className="text-sm">Ketik nama makanan, minuman, atau warung untuk mulai mencari.</p>
-          <div className="flex flex-wrap items-center justify-center gap-2 max-w-md mx-auto">
+          <ul className="flex flex-wrap items-center justify-center gap-2 max-w-md mx-auto">
             {["Ayam Geprek", "Nasi Goreng", "Kopi Susu", "Soto", "Mendoan"].map((tag) => (
-              <button
-                key={tag}
-                type="button"
-                onClick={() => handleQueryChange(tag)}
-                className="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white border border-slate-200 text-navy/75 hover:bg-slate-50 hover:text-primary transition-all cursor-pointer"
-              >
-                {tag}
-              </button>
+              <li key={tag}>
+                <button
+                  type="button"
+                  onClick={() => handleQueryChange(tag)}
+                  className="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white border border-slate-200 text-navy/75 hover:bg-slate-50 hover:text-primary transition-all cursor-pointer"
+                >
+                  {tag}
+                </button>
+              </li>
             ))}
-          </div>
+          </ul>
         </div>
       )}
 

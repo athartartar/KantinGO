@@ -209,7 +209,7 @@ export default function Register() {
   };
 
   return (
-    <div className="min-h-dvh bg-surface flex items-center justify-center p-4 md:p-8">
+    <main className="min-h-dvh bg-surface flex items-center justify-center p-4 md:p-8">
       <div className="bg-white rounded-3xl shadow-card p-6 md:p-10 max-w-md w-full">
         <div className="text-center">
           <img
@@ -606,6 +606,6 @@ export default function Register() {
           </Link>
         </p>
       </div>
-    </div>
+    </main>
   );
 }

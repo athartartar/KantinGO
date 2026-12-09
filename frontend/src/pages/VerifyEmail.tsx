@@ -260,7 +260,7 @@ export default function VerifyEmail() {
   };
 
   return (
-    <div className="min-h-dvh bg-surface flex items-center justify-center p-4 md:p-8">
+    <main className="min-h-dvh bg-surface flex items-center justify-center p-4 md:p-8">
       <div className="bg-white rounded-3xl shadow-card p-6 md:p-10 max-w-md w-full">
         <div className="text-center">
           <img
@@ -324,9 +324,9 @@ export default function VerifyEmail() {
           )}
 
           <div>
-            <label className="block text-xs font-semibold text-navy mb-2 text-center">
+            <p className="block text-xs font-semibold text-navy mb-2 text-center">
               Kode OTP (6 Digit)
-            </label>
+            </p>
             <div className="grid grid-cols-6 gap-2">
               {digits.map((digit, index) => (
                 <input
@@ -409,6 +409,6 @@ export default function VerifyEmail() {
           </div>
         </div>
       </div>
-    </div>
+    </main>
   );
 }

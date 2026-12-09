@@ -412,7 +412,7 @@ export default function PaymentQris() {
         </div>
       )}
 
-      <div className="bg-white border border-blue-100 rounded-3xl p-5 md:p-8 shadow-soft">
+      <main className="bg-white border border-blue-100 rounded-3xl p-5 md:p-8 shadow-soft">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           <div className="lg:col-span-5 flex flex-col items-center text-center space-y-4">
             <div className="relative w-full max-w-[280px] sm:max-w-[320px] bg-white p-4 rounded-3xl border-2 border-slate-200 shadow-md">
@@ -635,7 +635,7 @@ export default function PaymentQris() {
             </div>
           </div>
         </div>
-      </div>
+      </main>
 
       {isCancelModalOpen && (
         <div

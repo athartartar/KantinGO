@@ -123,7 +123,7 @@ export default function PartnerDashboard() {
   return (
     <div className="w-full max-w-6xl mx-auto px-4 md:px-6 lg:px-8 py-5 md:py-8 space-y-6">
       {/* Header & Saklar Buka/Tutup Warung */}
-      <div className="bg-gradient-to-r from-primary via-primary to-blue-bright text-white rounded-3xl p-5 md:p-7 shadow-md flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <header className="bg-gradient-to-r from-primary via-primary to-blue-bright text-white rounded-3xl p-5 md:p-7 shadow-md flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <span className="text-[11px] font-bold uppercase tracking-wider text-lime block mb-1">
             Ringkasan Warung
@@ -153,7 +153,7 @@ export default function PartnerDashboard() {
           )}
           <span>{warung?.is_open ? "Warung Buka" : "Warung Tutup"}</span>
         </button>
-      </div>
+      </header>
 
       {error && (
         <div className="p-3.5 rounded-2xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-medium flex items-center justify-between gap-3">
@@ -249,9 +249,9 @@ export default function PartnerDashboard() {
             </p>
           </div>
         ) : (
-          <div className="space-y-3">
+          <ul className="space-y-3">
             {recentOrders.map((ord) => (
-              <div
+              <li
                 key={ord.id}
                 className="border border-slate-200/80 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
               >
@@ -288,9 +288,9 @@ export default function PartnerDashboard() {
                   )}
                   <span>Tandai siap diambil</span>
                 </button>
-              </div>
+              </li>
             ))}
-          </div>
+          </ul>
         )}
       </section>
     </div>

@@ -68,7 +68,7 @@ export default function Profile() {
       {/* Mobile: 1 kolom. Desktop (lg): 2 Kolom               */}
       {/* (Kiri: Info & Ringkasan Sticky, Kanan: Daftar Menu)  */}
       {/* ==================================================== */}
-      <main className="w-full max-w-6xl mx-auto px-4 md:px-6 lg:px-8 pt-5 md:pt-8">
+      <div className="w-full max-w-6xl mx-auto px-4 md:px-6 lg:px-8 pt-5 md:pt-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
           {/* ================================================ */}
           {/* KOLOM KIRI (lg:col-span-5): Kartu Profil & Poin  */}
@@ -175,10 +175,11 @@ export default function Profile() {
           <div className="lg:col-span-7 space-y-6">
             {/* 1. Kelompok: Akun */}
             <section className="space-y-2.5">
-              <span className="text-xs font-bold text-navy/50 uppercase tracking-wider px-1 block">
+              <h2 className="text-xs font-bold text-navy/50 uppercase tracking-wider px-1 block">
                 Akun
-              </span>
-              <div className="bg-white border border-blue-100 rounded-3xl shadow-soft divide-y divide-slate-100 overflow-hidden">
+              </h2>
+              <ul className="bg-white border border-blue-100 rounded-3xl shadow-soft divide-y divide-slate-100 overflow-hidden">
+                <li>
                 <Link
                   to="/profile/edit"
                   className="p-4 sm:p-4.5 flex items-center justify-between hover:bg-slate-50 transition-colors group"
@@ -198,7 +199,9 @@ export default function Profile() {
                   </div>
                   <ChevronRight className="w-4 h-4 text-navy/40 group-hover:text-primary group-hover:translate-x-0.5 transition-all" />
                 </Link>
+                </li>
 
+                <li>
                 <Link
                   to="/profile/password"
                   className="p-4 sm:p-4.5 flex items-center justify-between hover:bg-slate-50 transition-colors group"
@@ -218,15 +221,17 @@ export default function Profile() {
                   </div>
                   <ChevronRight className="w-4 h-4 text-navy/40 group-hover:text-primary group-hover:translate-x-0.5 transition-all" />
                 </Link>
-              </div>
+                </li>
+              </ul>
             </section>
 
             {/* 2. Kelompok: Aktivitas */}
             <section className="space-y-2.5">
-              <span className="text-xs font-bold text-navy/50 uppercase tracking-wider px-1 block">
+              <h2 className="text-xs font-bold text-navy/50 uppercase tracking-wider px-1 block">
                 Aktivitas
-              </span>
-              <div className="bg-white border border-blue-100 rounded-3xl shadow-soft divide-y divide-slate-100 overflow-hidden">
+              </h2>
+              <ul className="bg-white border border-blue-100 rounded-3xl shadow-soft divide-y divide-slate-100 overflow-hidden">
+                <li>
                 <Link
                   to="/status"
                   state={{ defaultTab: "selesai" }}
@@ -247,7 +252,9 @@ export default function Profile() {
                   </div>
                   <ChevronRight className="w-4 h-4 text-navy/40 group-hover:text-primary group-hover:translate-x-0.5 transition-all" />
                 </Link>
+                </li>
 
+                <li>
                 <Link
                   to="/voucher/saya"
                   className="p-4 sm:p-4.5 flex items-center justify-between hover:bg-slate-50 transition-colors group"
@@ -267,7 +274,9 @@ export default function Profile() {
                   </div>
                   <ChevronRight className="w-4 h-4 text-navy/40 group-hover:text-primary group-hover:translate-x-0.5 transition-all" />
                 </Link>
+                </li>
 
+                <li>
                 <Link
                   to="/profile/reviews"
                   className="p-4 sm:p-4.5 flex items-center justify-between hover:bg-slate-50 transition-colors group"
@@ -287,7 +296,9 @@ export default function Profile() {
                   </div>
                   <ChevronRight className="w-4 h-4 text-navy/40 group-hover:text-primary group-hover:translate-x-0.5 transition-all" />
                 </Link>
+                </li>
 
+                <li>
                 <Link
                   to="/notifications"
                   className="p-4 sm:p-4.5 flex items-center justify-between hover:bg-slate-50 transition-colors group"
@@ -314,14 +325,15 @@ export default function Profile() {
                   </div>
                   <ChevronRight className="w-4 h-4 text-navy/40 group-hover:text-primary group-hover:translate-x-0.5 transition-all" />
                 </Link>
-              </div>
+                </li>
+              </ul>
             </section>
 
             {/* 3. Kelompok: Pengaturan */}
             <section className="space-y-2.5">
-              <span className="text-xs font-bold text-navy/50 uppercase tracking-wider px-1 block">
+              <h2 className="text-xs font-bold text-navy/50 uppercase tracking-wider px-1 block">
                 Pengaturan
-              </span>
+              </h2>
               <div className="bg-white border border-blue-100 rounded-3xl shadow-soft divide-y divide-slate-100 overflow-hidden">
                 {/* Toggle Notifikasi Pesanan */}
                 <div className="p-4 sm:p-4.5 flex items-center justify-between">
@@ -453,10 +465,11 @@ export default function Profile() {
 
             {/* 4. Kelompok: Lainnya */}
             <section className="space-y-2.5">
-              <span className="text-xs font-bold text-navy/50 uppercase tracking-wider px-1 block">
+              <h2 className="text-xs font-bold text-navy/50 uppercase tracking-wider px-1 block">
                 Lainnya
-              </span>
-              <div className="bg-white border border-blue-100 rounded-3xl shadow-soft divide-y divide-slate-100 overflow-hidden">
+              </h2>
+              <ul className="bg-white border border-blue-100 rounded-3xl shadow-soft divide-y divide-slate-100 overflow-hidden">
+                <li>
                 <Link
                   to="/profile/info/bantuan"
                   className="p-4 sm:p-4.5 flex items-center justify-between hover:bg-slate-50 transition-colors group"
@@ -471,7 +484,9 @@ export default function Profile() {
                   </div>
                   <ChevronRight className="w-4 h-4 text-navy/40 group-hover:text-primary group-hover:translate-x-0.5 transition-all" />
                 </Link>
+                </li>
 
+                <li>
                 <Link
                   to="/profile/info/syarat-ketentuan"
                   className="p-4 sm:p-4.5 flex items-center justify-between hover:bg-slate-50 transition-colors group"
@@ -486,7 +501,9 @@ export default function Profile() {
                   </div>
                   <ChevronRight className="w-4 h-4 text-navy/40 group-hover:text-primary group-hover:translate-x-0.5 transition-all" />
                 </Link>
+                </li>
 
+                <li>
                 <Link
                   to="/profile/info/tentang"
                   className="p-4 sm:p-4.5 flex items-center justify-between hover:bg-slate-50 transition-colors group"
@@ -501,7 +518,8 @@ export default function Profile() {
                   </div>
                   <ChevronRight className="w-4 h-4 text-navy/40 group-hover:text-primary group-hover:translate-x-0.5 transition-all" />
                 </Link>
-              </div>
+                </li>
+              </ul>
             </section>
 
             {/* Tombol Keluar (Destruktif tapi tetap selaras dengan palet) */}
@@ -517,7 +535,7 @@ export default function Profile() {
             </div>
           </div>
         </div>
-      </main>
+      </div>
 
 
       {isLogoutModalOpen && (

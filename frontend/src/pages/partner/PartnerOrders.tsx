@@ -105,7 +105,7 @@ export default function PartnerOrders() {
 
   return (
     <div className="w-full max-w-6xl mx-auto px-4 md:px-6 lg:px-8 py-5 md:py-8 space-y-5">
-      <div className="flex items-center justify-between gap-3">
+      <header className="flex items-center justify-between gap-3">
         <div>
           <h1 className="text-xl md:text-2xl font-black text-navy tracking-tight">
             Kelola Pesanan
@@ -124,7 +124,7 @@ export default function PartnerOrders() {
           <RefreshCw className={`w-3.5 h-3.5 ${refreshing ? "animate-spin" : ""}`} />
           <span>Segarkan</span>
         </button>
-      </div>
+      </header>
 
       {/* Tab Status */}
       <div className="grid grid-cols-3 gap-2 bg-white p-1.5 rounded-2xl shadow-xs border border-slate-100">
@@ -165,12 +165,12 @@ export default function PartnerOrders() {
           </p>
         </div>
       ) : (
-        <div className="space-y-3.5">
+        <ul className="space-y-3.5">
           {orders.map((ord) => (
-            <article
-              key={ord.id}
-              className="bg-white rounded-2xl p-4 md:p-5 shadow-xs border border-slate-100 space-y-3"
-            >
+            <li key={ord.id}>
+              <article
+                className="bg-white rounded-2xl p-4 md:p-5 shadow-xs border border-slate-100 space-y-3"
+              >
               <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
                 <div>
                   <p className="text-sm font-black text-navy">{ord.order_code}</p>
@@ -249,9 +249,10 @@ export default function PartnerOrders() {
                   </button>
                 </div>
               )}
-            </article>
+              </article>
+            </li>
           ))}
-        </div>
+        </ul>
       )}
     </div>
   );

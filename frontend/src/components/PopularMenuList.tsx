@@ -247,57 +247,61 @@ export default function PopularMenuList({ onAddToCart }: PopularMenuListProps) {
       )}
 
       {!isLoading && menus.length > 0 && (
-        <div className="flex gap-3 overflow-x-auto pb-2 pt-1 -mx-1 px-1 scrollbar-none snap-x snap-mandatory md:grid md:grid-cols-4 md:gap-4 md:overflow-visible md:pb-0 md:pt-0">
+        <ul className="flex gap-3 overflow-x-auto pb-2 pt-1 -mx-1 px-1 scrollbar-none snap-x snap-mandatory md:grid md:grid-cols-4 md:gap-4 md:overflow-visible md:pb-0 md:pt-0">
           {menus.map((menu: any, index: number) => (
-            <article
+            <li
               key={menu.id || menu.menuId || index}
-              onClick={() => handleCardClick(menu)}
-              className={`w-[145px] min-w-[145px] shrink-0 snap-start bg-white text-navy rounded-2xl p-3 shadow-sm flex flex-col justify-between hover:shadow-md transition-all group md:w-full md:min-w-0 cursor-pointer ${
+              className={`w-[145px] min-w-[145px] shrink-0 snap-start md:w-full md:min-w-0 ${
                 index >= 4 ? "md:hidden" : ""
               }`}
             >
-              <div className="relative w-full aspect-square rounded-xl overflow-hidden mb-2.5 bg-slate-100 shrink-0">
-                <img
-                  src={menu.imageUrl}
-                  alt={menu.name}
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                  loading="lazy"
-                />
-              </div>
-
-              <div className="flex-1 flex flex-col justify-between">
-                <div>
-                  <h3
-                    className="font-bold text-sm text-navy line-clamp-1 leading-snug"
-                    title={menu.name}
-                  >
-                    {menu.name}
-                  </h3>
-                  <p
-                    className="text-[11px] text-navy/60 line-clamp-1 mt-0.5"
-                    title={menu.canteenName}
-                  >
-                    {menu.canteenName}
-                  </p>
+              <article
+                onClick={() => handleCardClick(menu)}
+                className="h-full bg-white text-navy rounded-2xl p-3 shadow-sm flex flex-col justify-between hover:shadow-md transition-all group cursor-pointer"
+              >
+                <div className="relative w-full aspect-square rounded-xl overflow-hidden mb-2.5 bg-slate-100 shrink-0">
+                  <img
+                    src={menu.imageUrl}
+                    alt={menu.name}
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                    loading="lazy"
+                  />
                 </div>
 
-                <div className="flex items-center justify-between mt-3 pt-2 border-t border-slate-100">
-                  <span className="font-extrabold text-xs md:text-sm text-primary">
-                    {formatRupiah(menu.price)}
-                  </span>
-                  <button
-                    type="button"
-                    onClick={(e) => handleAdd(e, menu)}
-                    className="w-7 h-7 rounded-full bg-primary hover:bg-blue-bright active:scale-90 text-white flex items-center justify-center transition-all shadow-xs cursor-pointer focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
-                    aria-label={`Tambah ${menu.name} ke keranjang seharga ${formatRupiah(menu.price)}`}
-                  >
-                    <Plus className="w-4 h-4 stroke-[2.5]" aria-hidden="true" />
-                  </button>
+                <div className="flex-1 flex flex-col justify-between">
+                  <div>
+                    <h3
+                      className="font-bold text-sm text-navy line-clamp-1 leading-snug"
+                      title={menu.name}
+                    >
+                      {menu.name}
+                    </h3>
+                    <p
+                      className="text-[11px] text-navy/60 line-clamp-1 mt-0.5"
+                      title={menu.canteenName}
+                    >
+                      {menu.canteenName}
+                    </p>
+                  </div>
+
+                  <div className="flex items-center justify-between mt-3 pt-2 border-t border-slate-100">
+                    <span className="font-extrabold text-xs md:text-sm text-primary">
+                      {formatRupiah(menu.price)}
+                    </span>
+                    <button
+                      type="button"
+                      onClick={(e) => handleAdd(e, menu)}
+                      className="w-7 h-7 rounded-full bg-primary hover:bg-blue-bright active:scale-90 text-white flex items-center justify-center transition-all shadow-xs cursor-pointer focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+                      aria-label={`Tambah ${menu.name} ke keranjang seharga ${formatRupiah(menu.price)}`}
+                    >
+                      <Plus className="w-4 h-4 stroke-[2.5]" aria-hidden="true" />
+                    </button>
+                  </div>
                 </div>
-              </div>
-            </article>
+              </article>
+            </li>
           ))}
-        </div>
+        </ul>
       )}
     </section>
   );
