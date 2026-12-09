@@ -281,7 +281,7 @@ export default function MenuDetail() {
       )}
 
       {/* Kontainer Halaman Responsif: Mobile 1 Kolom, Desktop 2 Kolom */}
-      <div className="w-full max-w-6xl mx-auto px-4 md:px-6 lg:px-8 py-4 md:py-6 space-y-6">
+      <main className="w-full max-w-6xl mx-auto px-4 md:px-6 lg:px-8 py-4 md:py-6 space-y-6">
         {/* Header Back */}
         <PageHeader
           title="Pesan Makanan"
@@ -322,9 +322,9 @@ export default function MenuDetail() {
                   </span>
                 </div>
 
-                <h1 className="text-xl md:text-2xl font-black text-navy tracking-tight leading-snug">
+                <h2 className="text-xl md:text-2xl font-black text-navy tracking-tight leading-snug">
                   {menu.nama}
-                </h1>
+                </h2>
 
                 <p className="text-xs md:text-sm text-navy/70 leading-relaxed">
                   {menu.deskripsi}
@@ -352,7 +352,7 @@ export default function MenuDetail() {
                   const hasError = !!validationErrors[group.id];
 
                   return (
-                    <section
+                    <fieldset
                       key={group.id}
                       className={`bg-white rounded-3xl p-5 md:p-6 border shadow-soft space-y-3 transition-all ${
                         hasError
@@ -360,6 +360,7 @@ export default function MenuDetail() {
                           : "border-blue-100"
                       }`}
                     >
+                      <legend className="sr-only">{group.judul}</legend>
                       {/* Judul Kelompok & Badge Wajib/Opsional */}
                       <div className="flex items-center justify-between pb-2 border-b border-slate-100">
                         <div>
@@ -399,6 +400,7 @@ export default function MenuDetail() {
                             <button
                               key={opt.id}
                               type="button"
+                              aria-pressed={isSelected}
                               onClick={() =>
                                 isSingle
                                   ? handleSelectSingle(group.id, opt.id)
@@ -465,7 +467,7 @@ export default function MenuDetail() {
                           );
                         })}
                       </div>
-                    </section>
+                    </fieldset>
                   );
                 })}
               </div>
@@ -523,7 +525,7 @@ export default function MenuDetail() {
             </div>
           </div>
         </div>
-      </div>
+      </main>
 
       {/* Bottom Bar Sticky Khusus Mobile (Disembunyikan di Layar Desktop lg) */}
       <footer className="fixed bottom-0 inset-x-0 z-40 bg-white border-t border-blue-100 shadow-[0_-4px_24px_rgba(19,41,192,0.12)] p-3.5 sm:p-4 lg:hidden">

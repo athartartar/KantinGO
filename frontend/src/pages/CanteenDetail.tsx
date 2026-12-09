@@ -1,7 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { ChevronRight, Clock, MapPin, Star, UtensilsCrossed } from "lucide-react";
 import { useMemo, useState } from "react";
-import { useNavigate, useParams } from "react-router-dom";
+import { Link, useParams } from "react-router-dom";
 import FloatingCartButton from "../components/FloatingCartButton";
 import MenuCard from "../components/MenuCard";
 import PageHeader from "../components/PageHeader";
@@ -14,7 +14,6 @@ export default function CanteenDetail() {
   const { id, warungId } = useParams<{ id?: string; warungId?: string }>();
   const activeId = warungId || id;
   const { addItem } = useCart();
-  const navigate = useNavigate();
 
   const { data: warung, isLoading: isWarungLoading } = useQuery({
     queryKey: ["warung", activeId],
@@ -85,9 +84,9 @@ export default function CanteenDetail() {
       <PageHeader title={warungNama} backTo="/warung" />
 
       {/* Kartu Info Warung (Sesuai Wireframe Warung A) - Klik menuju profil */}
-      <section
-        onClick={() => navigate(`/warung/${warung.id}/profil`)}
-        className="w-full min-w-0 max-w-full overflow-hidden bg-white border border-blue-100 rounded-3xl p-5 md:p-6 shadow-soft hover:shadow-card hover:border-primary/40 transition-all cursor-pointer group"
+      <Link
+        to={`/warung/${warung.id}/profil`}
+        className="block w-full min-w-0 max-w-full overflow-hidden bg-white border border-blue-100 rounded-3xl p-5 md:p-6 shadow-soft hover:shadow-card hover:border-primary/40 transition-all cursor-pointer group"
         title="Klik untuk melihat profil warung dan ulasan pembeli"
       >
         <div className="w-full min-w-0 max-w-full flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 md:gap-6">
@@ -112,9 +111,9 @@ export default function CanteenDetail() {
             {/* Metadata Warung */}
             <div className="w-full min-w-0 max-w-full flex-1 space-y-2">
               <div className="w-full min-w-0 max-w-full flex flex-wrap items-center gap-2">
-                <h1 className="text-xl sm:text-2xl lg:text-3xl font-black text-navy tracking-tight leading-tight break-words [overflow-wrap:anywhere] whitespace-normal group-hover:text-primary transition-colors">
+                <h2 className="text-xl sm:text-2xl lg:text-3xl font-black text-navy tracking-tight leading-tight break-words [overflow-wrap:anywhere] whitespace-normal group-hover:text-primary transition-colors">
                   {warungNama}
-                </h1>
+                </h2>
                 <span
                   className={`text-[11px] font-bold px-2.5 py-0.5 rounded-full shrink-0 ${
                     warungIsOpen
@@ -166,7 +165,7 @@ export default function CanteenDetail() {
             <ChevronRight className="w-5 h-5 stroke-[2.5]" />
           </div>
         </div>
-      </section>
+      </Link>
 
       {/* Chip Kategori Menu (Semua, Makanan, Minuman, dst.) */}
       <section className="space-y-4">
@@ -185,28 +184,30 @@ export default function CanteenDetail() {
 
         {/* List MenuCard: Mobile 1 kolom, Desktop 2-3 kolom */}
         {displayedMenus.length > 0 ? (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 pt-1">
+          <ul className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 pt-1">
             {displayedMenus.map((menu) => (
-              <MenuCard
-                key={menu.id}
-                menu={menu}
-                to={`/warung/${warung.id}/menu/${menu.id}`}
-                onAdd={(m) => {
-                  addItem(
-                    {
-                      menuId: m.id,
-                      warungId: String(warung.id),
-                      jumlah: 1,
-                      addOns: [],
-                      hargaSatuan: m.harga,
-                      menu: m,
-                    },
-                    warungNama
-                  );
-                }}
-              />
+              <li key={menu.id}>
+                <MenuCard
+                  menu={menu}
+                  className="h-full"
+                  to={`/warung/${warung.id}/menu/${menu.id}`}
+                  onAdd={(m) => {
+                    addItem(
+                      {
+                        menuId: m.id,
+                        warungId: String(warung.id),
+                        jumlah: 1,
+                        addOns: [],
+                        hargaSatuan: m.harga,
+                        menu: m,
+                      },
+                      warungNama
+                    );
+                  }}
+                />
+              </li>
             ))}
-          </div>
+          </ul>
         ) : (
           <div className="bg-white rounded-3xl p-8 text-center space-y-2 border border-blue-100 shadow-soft">
             <UtensilsCrossed className="w-8 h-8 text-navy/30 mx-auto" />
