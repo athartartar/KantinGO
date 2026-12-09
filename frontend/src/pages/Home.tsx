@@ -118,51 +118,52 @@ export default function Home() {
                       </h3>
                     </div>
 
-                    <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-6">
+                    <ul className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-6">
                       {matchingMenus.map((menu) => (
-                        <article
-                          key={menu.id}
-                          className="bg-white border border-blue-100 rounded-2xl p-3 shadow-soft flex flex-col justify-between hover:shadow-card hover:border-primary/30 transition-all group"
-                        >
-                          <div className="relative w-full aspect-square rounded-xl overflow-hidden mb-2.5 bg-slate-100 shrink-0">
-                            <img
-                              src={menu.imageUrl}
-                              alt={menu.name}
-                              className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                              loading="lazy"
-                            />
-                          </div>
-                          <div className="flex-1 flex flex-col justify-between">
-                            <div>
-                              <h4
-                                className="font-bold text-sm text-navy line-clamp-1 leading-snug"
-                                title={menu.name}
-                              >
-                                {menu.name}
-                              </h4>
-                              <p
-                                className="text-[11px] text-navy/60 line-clamp-1 mt-0.5"
-                                title={menu.canteenName}
-                              >
-                                {menu.canteenName}
-                              </p>
+                        <li key={menu.id}>
+                          <article
+                            className="h-full bg-white border border-blue-100 rounded-2xl p-3 shadow-soft flex flex-col justify-between hover:shadow-card hover:border-primary/30 transition-all group"
+                          >
+                            <div className="relative w-full aspect-square rounded-xl overflow-hidden mb-2.5 bg-slate-100 shrink-0">
+                              <img
+                                src={menu.imageUrl}
+                                alt={menu.name}
+                                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                                loading="lazy"
+                              />
                             </div>
-                            <div className="flex items-center justify-between mt-3 pt-2 border-t border-slate-100">
-                              <span className="font-extrabold text-xs md:text-sm text-primary">
-                                {formatRupiah(menu.price)}
-                              </span>
-                              <button
-                                type="button"
-                                className="w-7 h-7 rounded-full bg-primary hover:bg-blue-bright active:scale-90 text-white flex items-center justify-center transition-all shadow-xs cursor-pointer focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
-                                aria-label={`Tambah ${menu.name} ke keranjang`}
-                              >
-                                <Plus className="w-4 h-4 stroke-[2.5]" aria-hidden="true" />
-                              </button>
+                            <div className="flex-1 flex flex-col justify-between">
+                              <div>
+                                <h4
+                                  className="font-bold text-sm text-navy line-clamp-1 leading-snug"
+                                  title={menu.name}
+                                >
+                                  {menu.name}
+                                </h4>
+                                <p
+                                  className="text-[11px] text-navy/60 line-clamp-1 mt-0.5"
+                                  title={menu.canteenName}
+                                >
+                                  {menu.canteenName}
+                                </p>
+                              </div>
+                              <div className="flex items-center justify-between mt-3 pt-2 border-t border-slate-100">
+                                <span className="font-extrabold text-xs md:text-sm text-primary">
+                                  {formatRupiah(menu.price)}
+                                </span>
+                                <button
+                                  type="button"
+                                  className="w-7 h-7 rounded-full bg-primary hover:bg-blue-bright active:scale-90 text-white flex items-center justify-center transition-all shadow-xs cursor-pointer focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+                                  aria-label={`Tambah ${menu.name} ke keranjang`}
+                                >
+                                  <Plus className="w-4 h-4 stroke-[2.5]" aria-hidden="true" />
+                                </button>
+                              </div>
                             </div>
-                          </div>
-                        </article>
+                          </article>
+                        </li>
                       ))}
-                    </div>
+                    </ul>
                   </div>
                 )}
 
@@ -174,11 +175,13 @@ export default function Home() {
                       </h3>
                     </div>
 
-                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
+                    <ul className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
                       {matchingWarungs.map((warung) => (
-                        <WarungCard key={warung.id} warung={warung} />
+                        <li key={warung.id}>
+                          <WarungCard warung={warung} className="h-full" />
+                        </li>
                       ))}
-                    </div>
+                    </ul>
                   </div>
                 )}
               </div>

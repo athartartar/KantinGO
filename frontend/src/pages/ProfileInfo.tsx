@@ -3,7 +3,6 @@ import {
   HelpCircle,
   Mail,
   Phone,
-  Sparkles,
 } from "lucide-react";
 import { useParams } from "react-router-dom";
 import PageHeader from "../components/PageHeader";
