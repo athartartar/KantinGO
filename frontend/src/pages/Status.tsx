@@ -173,10 +173,14 @@ export default function Status() {
       </header>
 
       {/* 2. Konten Utama */}
-      <main className="w-full max-w-6xl mx-auto px-4 md:px-6 lg:px-8 pt-5 md:pt-8 space-y-6">
+      <div className="w-full max-w-6xl mx-auto px-4 md:px-6 lg:px-8 pt-5 md:pt-8 space-y-6">
         {/* 3 Pill Kategori: "Sudah Siap", "Diproses", "Selesai" */}
         <section aria-label="Kategori Status Pesanan">
-          <div className="grid grid-cols-3 gap-2 sm:gap-3 bg-surface p-1.5 rounded-2xl border border-blue-100 max-w-xl mx-auto md:mx-0">
+          <div
+            role="tablist"
+            aria-label="Kategori Status Pesanan"
+            className="grid grid-cols-3 gap-2 sm:gap-3 bg-surface p-1.5 rounded-2xl border border-blue-100 max-w-xl mx-auto md:mx-0"
+          >
             {TABS.map((tab) => {
               const isActive = activeTab === tab.key;
               const count = counts[tab.key];
@@ -185,13 +189,14 @@ export default function Status() {
                 <button
                   key={tab.key}
                   type="button"
+                  role="tab"
+                  aria-selected={isActive}
                   onClick={() => setActiveTab(tab.key)}
                   className={`py-2.5 px-2 sm:px-4 rounded-xl text-xs sm:text-sm font-bold transition-all flex items-center justify-center gap-1.5 cursor-pointer active:scale-98 ${
                     isActive
                       ? "bg-primary text-white shadow-md shadow-primary/20"
                       : "bg-white text-navy/70 hover:bg-slate-100 hover:text-navy border border-slate-200/60"
                   }`}
-                  aria-pressed={isActive}
                 >
                   <span className="truncate">{tab.label}</span>
                   {count > 0 && (
@@ -213,16 +218,16 @@ export default function Status() {
 
         {/* 3. List Kartu Order / Empty State */}
         {filteredGroups.length > 0 ? (
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 md:gap-5 animate-fadeIn">
+          <ul className="grid grid-cols-1 lg:grid-cols-2 gap-4 md:gap-5 animate-fadeIn">
             {filteredGroups.map((group) => {
               const order = group.primary;
               const isMultiWarung = group.orders.length > 1;
 
               return (
+                <li key={group.key}>
                 <article
-                  key={group.key}
                   onClick={() => navigate(`/status/${order.id}`)}
-                  className="bg-white border border-blue-100 rounded-3xl p-5 md:p-6 shadow-soft hover:shadow-card hover:border-primary/40 transition-all cursor-pointer flex flex-col justify-between space-y-4 group"
+                  className="h-full bg-white border border-blue-100 rounded-3xl p-5 md:p-6 shadow-soft hover:shadow-card hover:border-primary/40 transition-all cursor-pointer flex flex-col justify-between space-y-4 group"
                 >
                   {/* Bagian Atas Kartu: Kode & Badge Status */}
                   <div className="flex items-center justify-between gap-3 pb-3 border-b border-slate-100">
@@ -277,10 +282,10 @@ export default function Status() {
                         </span>
                       </div>
 
-                      <div className="space-y-2">
+                      <ul className="space-y-2">
                         {group.orders.map((ticket) => (
+                          <li key={ticket.id}>
                           <div
-                            key={ticket.id}
                             role="button"
                             tabIndex={0}
                             onClick={(e) => {
@@ -345,8 +350,9 @@ export default function Status() {
                                 )}
                             </div>
                           </div>
+                          </li>
                         ))}
-                      </div>
+                      </ul>
                     </div>
                   ) : (
                     <div className="space-y-2">
@@ -412,9 +418,10 @@ export default function Status() {
                     )}
                   </div>
                 </article>
+                </li>
               );
             })}
-          </div>
+          </ul>
         ) : (
           /* Empty State Bersih Sesuai Kategori */
           <div className="bg-white border border-blue-100 rounded-3xl p-8 md:p-14 text-center space-y-4 max-w-md mx-auto shadow-soft animate-fadeIn">
@@ -448,7 +455,7 @@ export default function Status() {
             </div>
           </div>
         )}
-      </main>
+      </div>
     </div>
   );
 }

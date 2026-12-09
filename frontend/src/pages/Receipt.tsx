@@ -90,7 +90,7 @@ export default function Receipt() {
   }
 
   return (
-    <div className="w-full max-w-xl mx-auto px-4 md:px-6 py-4 md:py-8 space-y-6 pb-32 md:pb-12 animate-fadeIn">
+    <main className="w-full max-w-xl mx-auto px-4 md:px-6 py-4 md:py-8 space-y-6 pb-32 md:pb-12 animate-fadeIn">
       {/* Header Back + Judul "Struk Pick Up" */}
       <PageHeader title="Struk Pick Up" backTo="/status" />
 
@@ -102,7 +102,9 @@ export default function Receipt() {
             <span>{toastDemo}</span>
           </div>
           <button
+            type="button"
             onClick={() => setToastDemo(null)}
+            aria-label="Tutup pemberitahuan"
             className="text-white/60 hover:text-white font-bold"
           >
             ✕
@@ -122,54 +124,55 @@ export default function Receipt() {
             </p>
           </div>
 
-          <div className="space-y-2">
+          <ul className="space-y-2">
             {groupOrders.map((ticket) => {
               const isCurrent = ticket.id === order.id;
               return (
-                <Link
-                  key={ticket.id}
-                  to={`/status/${ticket.id}`}
-                  className={`flex items-center justify-between gap-3 rounded-2xl border px-3.5 py-3 transition-all ${
-                    isCurrent
-                      ? "border-primary/50 bg-blue-50/60"
-                      : "border-blue-100 bg-white hover:border-primary/40"
-                  }`}
-                >
-                  <div className="flex items-center gap-2.5 min-w-0">
-                    <div
-                      className={`w-8 h-8 rounded-xl flex items-center justify-center shrink-0 ${
-                        isCurrent
-                          ? "bg-primary text-white"
-                          : "bg-surface text-primary"
-                      }`}
-                    >
-                      <Store className="w-4 h-4" />
+                <li key={ticket.id}>
+                  <Link
+                    to={`/status/${ticket.id}`}
+                    className={`flex items-center justify-between gap-3 rounded-2xl border px-3.5 py-3 transition-all ${
+                      isCurrent
+                        ? "border-primary/50 bg-blue-50/60"
+                        : "border-blue-100 bg-white hover:border-primary/40"
+                    }`}
+                  >
+                    <div className="flex items-center gap-2.5 min-w-0">
+                      <div
+                        className={`w-8 h-8 rounded-xl flex items-center justify-center shrink-0 ${
+                          isCurrent
+                            ? "bg-primary text-white"
+                            : "bg-surface text-primary"
+                        }`}
+                      >
+                        <Store className="w-4 h-4" />
+                      </div>
+                      <div className="min-w-0">
+                        <span className="block text-[11px] text-navy/50 truncate">
+                          {ticket.warungNama}
+                        </span>
+                        <span className="font-mono font-black text-sm text-navy">
+                          {ticket.kodePesanan || ticket.id}
+                        </span>
+                      </div>
                     </div>
-                    <div className="min-w-0">
-                      <span className="block text-[11px] text-navy/50 truncate">
-                        {ticket.warungNama}
+                    <div className="text-right shrink-0">
+                      <span className="block text-[10px] font-bold text-navy/50 uppercase tracking-wide">
+                        {ticket.status === "siap"
+                          ? "Siap"
+                          : ticket.status === "diproses"
+                          ? "Diproses"
+                          : "Selesai"}
                       </span>
-                      <span className="font-mono font-black text-sm text-navy">
-                        {ticket.kodePesanan || ticket.id}
+                      <span className="text-xs font-bold text-primary">
+                        {formatRupiah(ticket.total)}
                       </span>
                     </div>
-                  </div>
-                  <div className="text-right shrink-0">
-                    <span className="block text-[10px] font-bold text-navy/50 uppercase tracking-wide">
-                      {ticket.status === "siap"
-                        ? "Siap"
-                        : ticket.status === "diproses"
-                        ? "Diproses"
-                        : "Selesai"}
-                    </span>
-                    <span className="text-xs font-bold text-primary">
-                      {formatRupiah(ticket.total)}
-                    </span>
-                  </div>
-                </Link>
+                  </Link>
+                </li>
               );
             })}
-          </div>
+          </ul>
         </section>
       )}
 
@@ -236,7 +239,7 @@ export default function Receipt() {
               Daftar Menu ({order.items.length})
             </h3>
 
-            <div className="divide-y divide-slate-100">
+            <ul className="divide-y divide-slate-100">
               {order.items.map((item, idx) => {
                 const addOnsPrice = (item.addOns || []).reduce(
                   (sum, a) => sum + (a.hargaTambahan || 0),
@@ -245,7 +248,7 @@ export default function Receipt() {
                 const itemTotal = (item.hargaSatuan + addOnsPrice) * item.jumlah;
 
                 return (
-                  <div key={idx} className="py-3 first:pt-0 last:pb-0 space-y-1">
+                  <li key={idx} className="py-3 first:pt-0 last:pb-0 space-y-1">
                     <div className="flex justify-between items-start gap-2">
                       <div className="flex-1 min-w-0">
                         <span className="font-bold text-sm text-navy block truncate">
@@ -274,10 +277,10 @@ export default function Receipt() {
                         </span>
                       </div>
                     </div>
-                  </div>
+                  </li>
                 );
               })}
-            </div>
+            </ul>
           </div>
 
           {/* Garis Putus-putus Ala Struk Belanja */}
@@ -508,6 +511,6 @@ export default function Receipt() {
           </div>
         </div>
       )}
-    </div>
+    </main>
   );
 }
