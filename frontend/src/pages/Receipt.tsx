@@ -90,7 +90,7 @@ export default function Receipt() {
   }
 
   return (
-    <main className="w-full max-w-xl mx-auto px-4 md:px-6 py-4 md:py-8 space-y-6 pb-32 md:pb-12 animate-fadeIn">
+    <div className="w-full max-w-xl mx-auto px-4 md:px-6 py-4 md:py-8 space-y-6 pb-32 md:pb-12 animate-fadeIn">
       {/* Header Back + Judul "Struk Pick Up" */}
       <PageHeader title="Struk Pick Up" backTo="/status" />
 
@@ -236,7 +236,7 @@ export default function Receipt() {
               Daftar Menu ({order.items.length})
             </h3>
 
-            <ul className="divide-y divide-slate-100">
+            <div className="divide-y divide-slate-100">
               {order.items.map((item, idx) => {
                 const addOnsPrice = (item.addOns || []).reduce(
                   (sum, a) => sum + (a.hargaTambahan || 0),
@@ -245,7 +245,7 @@ export default function Receipt() {
                 const itemTotal = (item.hargaSatuan + addOnsPrice) * item.jumlah;
 
                 return (
-                  <li key={idx} className="py-3 first:pt-0 last:pb-0 space-y-1">
+                  <div key={idx} className="py-3 first:pt-0 last:pb-0 space-y-1">
                     <div className="flex justify-between items-start gap-2">
                       <div className="flex-1 min-w-0">
                         <span className="font-bold text-sm text-navy block truncate">
@@ -274,10 +274,10 @@ export default function Receipt() {
                         </span>
                       </div>
                     </div>
-                  </li>
+                  </div>
                 );
               })}
-            </ul>
+            </div>
           </div>
 
           {/* Garis Putus-putus Ala Struk Belanja */}
@@ -508,6 +508,6 @@ export default function Receipt() {
           </div>
         </div>
       )}
-    </main>
+    </div>
   );
 }

@@ -98,7 +98,7 @@ export default function Review() {
   };
 
   return (
-    <main className="w-full max-w-lg mx-auto px-4 md:px-6 py-4 md:py-8 space-y-6 animate-fadeIn pb-12">
+    <div className="w-full max-w-lg mx-auto px-4 md:px-6 py-4 md:py-8 space-y-6 animate-fadeIn pb-12">
       {/* Header dengan tombol back / close */}
       <PageHeader
         title="Beri Ulasan"
@@ -210,6 +210,6 @@ export default function Review() {
           </button>
         </div>
       </form>
-    </main>
+    </div>
   );
 }

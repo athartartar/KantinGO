@@ -53,13 +53,11 @@ export default function Warung() {
           ))}
         </div>
       ) : filteredWarung.length > 0 ? (
-        <ul className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
           {filteredWarung.map((warung) => (
-            <li key={warung.id}>
-              <WarungCard warung={warung} className="h-full" />
-            </li>
+            <WarungCard key={warung.id} warung={warung} />
           ))}
-        </ul>
+        </div>
       ) : (
         /* Empty State */
         <div className="bg-white border border-blue-100 rounded-3xl p-8 md:p-12 text-center space-y-4 shadow-soft max-w-md mx-auto my-6">
@@ -67,9 +65,9 @@ export default function Warung() {
             <UtensilsCrossed className="w-8 h-8 stroke-[2]" />
           </div>
           <div className="space-y-1">
-            <h2 className="text-lg font-bold text-navy">
+            <h3 className="text-lg font-bold text-navy">
               Belum ada warung ditemukan
-            </h2>
+            </h3>
             <p className="text-sm text-navy/60">
               Tidak ada mitra kantin yang cocok dengan kategori &quot;{categoryName}&quot;.
             </p>

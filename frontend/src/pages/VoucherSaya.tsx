@@ -108,16 +108,16 @@ export default function VoucherSaya() {
           aria-labelledby={activeTab === "active" ? "tab-active" : "tab-history"}
         >
         {currentList.length > 0 ? (
-          <ul className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6">
             {currentList.map((vouch) => {
               const status = vouch.status ?? "active";
               const isStatusActive = status === "active";
               const isStatusUsed = status === "used";
 
               return (
-                <li key={vouch.id}>
                 <article
-                  className={`h-full rounded-3xl border p-5 md:p-6 shadow-soft transition-all flex flex-col justify-between space-y-3 group ${
+                  key={vouch.id}
+                  className={`rounded-3xl border p-5 md:p-6 shadow-soft transition-all flex flex-col justify-between space-y-3 group ${
                     isStatusActive
                       ? "bg-white border-blue-100 hover:shadow-card hover:border-primary/30"
                       : "bg-slate-50/80 border-slate-200 opacity-80"
@@ -188,10 +188,9 @@ export default function VoucherSaya() {
                     </span>
                   </div>
                 </article>
-                </li>
               );
             })}
-          </ul>
+          </div>
         ) : (
           /* Empty State */
           <div

@@ -96,7 +96,7 @@ export default function WarungProfile() {
     "Menyajikan aneka hidangan lezat dan minuman segar dengan harga terjangkau untuk seluruh civitas akademika kampus.";
 
   return (
-    <main className="w-full max-w-6xl mx-auto px-4 md:px-6 lg:px-8 py-4 md:py-8 space-y-6 animate-fadeIn pb-24 md:pb-12">
+    <div className="w-full max-w-6xl mx-auto px-4 md:px-6 lg:px-8 py-4 md:py-8 space-y-6 animate-fadeIn pb-24 md:pb-12">
       {/* Header Halaman dengan Tombol Back ke Detail Warung */}
       <PageHeader
         title={`Profil ${warungNama}`}
@@ -123,9 +123,9 @@ export default function WarungProfile() {
             <span className="text-[10px] uppercase font-bold tracking-wider text-primary">
               Mitra Kantin Terverifikasi
             </span>
-            <h2 className="text-xl sm:text-2xl lg:text-3xl font-black text-navy tracking-tight leading-tight break-words [overflow-wrap:anywhere] whitespace-normal">
+            <h1 className="text-xl sm:text-2xl lg:text-3xl font-black text-navy tracking-tight leading-tight break-words [overflow-wrap:anywhere] whitespace-normal">
               {warungNama}
-            </h2>
+            </h1>
           </div>
 
           {/* Pill Kecil Kategori & Jam Buka */}
@@ -150,7 +150,7 @@ export default function WarungProfile() {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         <div className="lg:col-span-5 space-y-6 lg:sticky lg:top-6">
           {/* Kartu Deskripsi Warung */}
-          <section className="bg-white border border-blue-100 rounded-3xl p-5 md:p-6 shadow-soft space-y-4">
+          <div className="bg-white border border-blue-100 rounded-3xl p-5 md:p-6 shadow-soft space-y-4">
             <h2 className="text-base font-bold text-navy flex items-center gap-2">
               <Store className="w-4 h-4 text-primary" />
               <span>Tentang Warung</span>
@@ -175,10 +175,10 @@ export default function WarungProfile() {
                 </span>
               </div>
             </div>
-          </section>
+          </div>
 
           {/* Kartu Ringkasan Rating & Distribusi Bintang */}
-          <section className="bg-white border border-blue-100 rounded-3xl p-5 md:p-6 shadow-soft space-y-5">
+          <div className="bg-white border border-blue-100 rounded-3xl p-5 md:p-6 shadow-soft space-y-5">
             <h2 className="text-base font-bold text-navy flex items-center gap-2">
               <Star className="w-4 h-4 fill-amber-400 text-amber-500" />
               <span>Ringkasan Rating</span>
@@ -246,7 +246,7 @@ export default function WarungProfile() {
                 ))}
               </div>
             </div>
-          </section>
+          </div>
         </div>
 
 
@@ -268,54 +268,53 @@ export default function WarungProfile() {
           </div>
 
           {reviews.length > 0 ? (
-            <ul className="space-y-3.5">
+            <div className="space-y-3.5">
               {reviews.map((rev) => (
-                <li key={rev.id}>
-                  <article
-                    className="bg-white border border-blue-100 rounded-3xl p-5 shadow-soft space-y-3 hover:shadow-card transition-all"
-                  >
-                    {/* Baris Atas: Avatar, Nama User, Tanggal, Rating */}
-                    <div className="flex items-start justify-between gap-3">
-                      <div className="flex items-center gap-3">
-                        {rev.avatarUrl ? (
-                          <img
-                            src={rev.avatarUrl}
-                            alt={rev.namaUser}
-                            className="w-10 h-10 rounded-full object-cover border border-blue-100"
-                          />
-                        ) : (
-                          <div className="w-10 h-10 rounded-full bg-surface text-primary flex items-center justify-center font-bold text-sm border border-blue-100">
-                            {rev.namaUser.charAt(0)}
-                          </div>
-                        )}
-
-                        <div>
-                          <h3 className="font-bold text-sm text-navy">
-                            {rev.namaUser}
-                          </h3>
-                          <span className="text-[11px] text-navy/50">
-                            {rev.tanggal}
-                          </span>
+                <article
+                  key={rev.id}
+                  className="bg-white border border-blue-100 rounded-3xl p-5 shadow-soft space-y-3 hover:shadow-card transition-all"
+                >
+                  {/* Baris Atas: Avatar, Nama User, Tanggal, Rating */}
+                  <div className="flex items-start justify-between gap-3">
+                    <div className="flex items-center gap-3">
+                      {rev.avatarUrl ? (
+                        <img
+                          src={rev.avatarUrl}
+                          alt={rev.namaUser}
+                          className="w-10 h-10 rounded-full object-cover border border-blue-100"
+                        />
+                      ) : (
+                        <div className="w-10 h-10 rounded-full bg-surface text-primary flex items-center justify-center font-bold text-sm border border-blue-100">
+                          {rev.namaUser.charAt(0)}
                         </div>
-                      </div>
+                      )}
 
-                      {/* Bintang Rating */}
-                      <div className="flex items-center gap-0.5 text-amber-500 bg-amber-50 px-2.5 py-1 rounded-full border border-amber-200">
-                        <Star className="w-3.5 h-3.5 fill-amber-400 text-amber-500" />
-                        <span className="text-xs font-black text-amber-700 ml-0.5">
-                          {rev.rating}
+                      <div>
+                        <h3 className="font-bold text-sm text-navy">
+                          {rev.namaUser}
+                        </h3>
+                        <span className="text-[11px] text-navy/50">
+                          {rev.tanggal}
                         </span>
                       </div>
                     </div>
 
-                    {/* Komentar Ulasan */}
-                    <p className="text-xs sm:text-sm text-navy/80 leading-relaxed">
-                      {rev.komentar}
-                    </p>
-                  </article>
-                </li>
+                    {/* Bintang Rating */}
+                    <div className="flex items-center gap-0.5 text-amber-500 bg-amber-50 px-2.5 py-1 rounded-full border border-amber-200">
+                      <Star className="w-3.5 h-3.5 fill-amber-400 text-amber-500" />
+                      <span className="text-xs font-black text-amber-700 ml-0.5">
+                        {rev.rating}
+                      </span>
+                    </div>
+                  </div>
+
+                  {/* Komentar Ulasan */}
+                  <p className="text-xs sm:text-sm text-navy/80 leading-relaxed">
+                    {rev.komentar}
+                  </p>
+                </article>
               ))}
-            </ul>
+            </div>
           ) : (
             /* Empty State Ulasan */
             <div className="bg-white border border-blue-100 rounded-3xl p-10 text-center space-y-3 shadow-soft">
@@ -332,6 +331,6 @@ export default function WarungProfile() {
           )}
         </section>
       </div>
-    </main>
+    </div>
   );
 }

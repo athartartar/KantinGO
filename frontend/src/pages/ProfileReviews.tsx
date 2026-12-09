@@ -32,12 +32,12 @@ export default function ProfileReviews() {
           <Loader2 className="w-7 h-7 animate-spin text-primary" />
         </div>
       ) : reviews.length > 0 ? (
-        <ul className="space-y-4">
+        <div className="space-y-4">
           {reviews.map((rev) => (
-            <li key={rev.id}>
-              <article
-                className="bg-white border border-blue-100 rounded-3xl p-5 shadow-soft space-y-3.5 hover:shadow-card transition-all"
-              >
+            <article
+              key={rev.id}
+              className="bg-white border border-blue-100 rounded-3xl p-5 shadow-soft space-y-3.5 hover:shadow-card transition-all"
+            >
               <div className="flex items-start justify-between gap-3 pb-3 border-b border-slate-100">
                 <div className="space-y-0.5">
                   <div className="flex items-center gap-1.5 text-primary">
@@ -72,9 +72,8 @@ export default function ProfileReviews() {
                 </p>
               </div>
             </article>
-            </li>
           ))}
-        </ul>
+        </div>
       ) : (
         <div className="bg-white border border-blue-100 rounded-3xl p-8 sm:p-12 text-center space-y-4 shadow-soft">
           <div className="w-16 h-16 rounded-full bg-surface text-primary flex items-center justify-center mx-auto shadow-inner">

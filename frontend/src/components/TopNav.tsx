@@ -28,77 +28,76 @@ export default function TopNav({ cartCount }: TopNavProps) {
         </NavLink>
 
         {/* Menu Navigasi Desktop */}
-        <nav aria-label="Navigasi Utama Desktop">
-          <ul className="flex items-center gap-1.5 lg:gap-2">
-            {NAV_ITEMS.map((item) => {
-              const Icon = item.icon;
+        <nav
+          className="flex items-center gap-1.5 lg:gap-2"
+          aria-label="Navigasi Utama Desktop"
+        >
+          {NAV_ITEMS.map((item) => {
+            const Icon = item.icon;
 
-              if (item.isCart) {
-                return (
-                  <li key={item.to}>
-                    <NavLink
-                      to={item.to}
-                      className={({ isActive }) =>
-                        `flex items-center gap-2 bg-lime text-navy px-4 py-2 rounded-full font-bold text-sm shadow-sm transition-all hover:brightness-105 active:scale-95 ml-2 cursor-pointer focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-primary ${
-                          isActive
-                            ? "ring-2 ring-white ring-offset-2 ring-offset-primary"
-                            : ""
-                        }`
-                      }
-                      aria-label={`Keranjang Belanja. ${effectiveCartCount} item`}
-                    >
-                      <Icon className="w-4 h-4 stroke-[2.5]" aria-hidden="true" />
-                      <span>{item.label}</span>
-                      {effectiveCartCount > 0 && (
-                        <span
-                          className="bg-navy text-lime text-xs font-extrabold h-5 min-w-5 px-1.5 rounded-full flex items-center justify-center shadow-xs"
-                          aria-label={`${effectiveCartCount} item dalam keranjang`}
-                        >
-                          {effectiveCartCount > 99 ? "99+" : effectiveCartCount}
-                        </span>
-                      )}
-                    </NavLink>
-                  </li>
-                );
-              }
-
+            if (item.isCart) {
               return (
-                <li key={item.to}>
-                  <NavLink
-                    to={item.to}
-                    end={item.end}
-                    className={({ isActive }) =>
-                      `flex items-center gap-2 px-3.5 py-2 rounded-full text-sm font-medium transition-all cursor-pointer focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-lime focus-visible:ring-offset-2 focus-visible:ring-offset-primary ${
-                        isActive
-                          ? "text-lime bg-white/10 font-semibold"
-                          : "text-white/80 hover:text-white hover:bg-white/5"
-                      }`
-                    }
-                  >
-                    {({ isActive }) => (
-                      <>
-                        <div className="relative">
-                          <Icon
-                            className={`w-4 h-4 transition-transform ${
-                              isActive ? "stroke-[2.5] text-lime" : "stroke-2"
-                            }`}
-                            aria-hidden="true"
-                          />
-                          {item.to === "/status" && hasReadyOrder && (
-                            <span
-                              className="absolute -top-1 -right-1 w-2 h-2 rounded-full bg-lime ring-2 ring-primary animate-pulse"
-                              title="Pesanan siap diambil"
-                            />
-                          )}
-                        </div>
-                        <span>{item.label}</span>
-                      </>
-                    )}
-                  </NavLink>
-                </li>
+                <NavLink
+                  key={item.to}
+                  to={item.to}
+                  className={({ isActive }) =>
+                    `flex items-center gap-2 bg-lime text-navy px-4 py-2 rounded-full font-bold text-sm shadow-sm transition-all hover:brightness-105 active:scale-95 ml-2 cursor-pointer focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-primary ${
+                      isActive
+                        ? "ring-2 ring-white ring-offset-2 ring-offset-primary"
+                        : ""
+                    }`
+                  }
+                  aria-label={`Keranjang Belanja. ${effectiveCartCount} item`}
+                >
+                  <Icon className="w-4 h-4 stroke-[2.5]" aria-hidden="true" />
+                  <span>{item.label}</span>
+                  {effectiveCartCount > 0 && (
+                    <span
+                      className="bg-navy text-lime text-xs font-extrabold h-5 min-w-5 px-1.5 rounded-full flex items-center justify-center shadow-xs"
+                      aria-label={`${effectiveCartCount} item dalam keranjang`}
+                    >
+                      {effectiveCartCount > 99 ? "99+" : effectiveCartCount}
+                    </span>
+                  )}
+                </NavLink>
               );
-            })}
-          </ul>
+            }
+
+            return (
+              <NavLink
+                key={item.to}
+                to={item.to}
+                end={item.end}
+                className={({ isActive }) =>
+                  `flex items-center gap-2 px-3.5 py-2 rounded-full text-sm font-medium transition-all cursor-pointer focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-lime focus-visible:ring-offset-2 focus-visible:ring-offset-primary ${
+                    isActive
+                      ? "text-lime bg-white/10 font-semibold"
+                      : "text-white/80 hover:text-white hover:bg-white/5"
+                  }`
+                }
+              >
+                {({ isActive }) => (
+                  <>
+                    <div className="relative">
+                      <Icon
+                        className={`w-4 h-4 transition-transform ${
+                          isActive ? "stroke-[2.5] text-lime" : "stroke-2"
+                        }`}
+                        aria-hidden="true"
+                      />
+                      {item.to === "/status" && hasReadyOrder && (
+                        <span
+                          className="absolute -top-1 -right-1 w-2 h-2 rounded-full bg-lime ring-2 ring-primary animate-pulse"
+                          title="Pesanan siap diambil"
+                        />
+                      )}
+                    </div>
+                    <span>{item.label}</span>
+                  </>
+                )}
+              </NavLink>
+            );
+          })}
         </nav>
       </div>
     </header>

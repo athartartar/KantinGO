@@ -80,9 +80,9 @@ export default function MitraDashboard() {
   }
 
   return (
-    <main className="min-h-dvh bg-surface p-4 md:p-8">
+    <div className="min-h-dvh bg-surface p-4 md:p-8">
       <div className="max-w-4xl mx-auto space-y-6">
-        <header className="bg-white rounded-2xl p-5 shadow-xs flex items-center justify-between">
+        <div className="bg-white rounded-2xl p-5 shadow-xs flex items-center justify-between">
           <div className="flex items-center gap-3">
             <div className="w-11 h-11 rounded-xl bg-blue-50 text-primary flex items-center justify-center">
               <Store className="w-6 h-6" />
@@ -100,7 +100,7 @@ export default function MitraDashboard() {
             <LogOut className="w-4 h-4" />
             <span>Keluar</span>
           </button>
-        </header>
+        </div>
 
         {stats && (
           <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
@@ -123,14 +123,14 @@ export default function MitraDashboard() {
           </div>
         )}
 
-        <section className="bg-white rounded-2xl p-5 shadow-xs space-y-3">
+        <div className="bg-white rounded-2xl p-5 shadow-xs space-y-3">
           <h2 className="text-base font-bold text-navy">Pesanan Masuk</h2>
           {orders.length === 0 ? (
             <p className="text-sm text-navy/60">Belum ada pesanan masuk.</p>
           ) : (
-            <ul className="space-y-3">
+            <div className="space-y-3">
               {orders.map((ord) => (
-                <li key={ord.id} className="border border-slate-200 rounded-xl p-4 flex items-center justify-between gap-3">
+                <div key={ord.id} className="border border-slate-200 rounded-xl p-4 flex items-center justify-between gap-3">
                   <div>
                     <p className="text-sm font-bold text-navy">{ord.order_code}</p>
                     <p className="text-xs text-navy/60">
@@ -147,12 +147,12 @@ export default function MitraDashboard() {
                       <span>Tandai Siap</span>
                     </button>
                   )}
-                </li>
+                </div>
               ))}
-            </ul>
+            </div>
           )}
-        </section>
+        </div>
       </div>
-    </main>
+    </div>
   );
 }

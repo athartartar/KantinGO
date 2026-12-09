@@ -17,7 +17,7 @@ export default function ProfileInfo() {
       <div className="w-full max-w-xl mx-auto px-4 md:px-6 py-4 md:py-8 space-y-6 pb-24 md:pb-12 animate-fadeIn">
         <PageHeader title="Pusat Bantuan" backTo="/profile" />
 
-        <section className="bg-white border border-blue-100 rounded-3xl p-6 sm:p-8 shadow-soft space-y-6">
+        <div className="bg-white border border-blue-100 rounded-3xl p-6 sm:p-8 shadow-soft space-y-6">
           <div className="flex items-center gap-3 pb-3 border-b border-slate-100">
             <div className="w-10 h-10 rounded-2xl bg-surface text-primary flex items-center justify-center shrink-0">
               <HelpCircle className="w-5 h-5 stroke-[2.5]" />
@@ -30,43 +30,43 @@ export default function ProfileInfo() {
             </div>
           </div>
 
-          <ul className="space-y-4 divide-y divide-slate-100">
-            <li className="pt-3 first:pt-0 space-y-1">
+          <div className="space-y-4 divide-y divide-slate-100">
+            <div className="pt-3 first:pt-0 space-y-1">
               <h3 className="text-sm font-bold text-navy">
                 Bagaimana cara memesan makanan di KantinGO?
               </h3>
               <p className="text-xs text-navy/70 leading-relaxed">
                 Pilih warung kantin tujuan, pilih menu yang diinginkan beserta pilihan add-on (level pedas, porsi nasi, dll.), lalu masukkan ke keranjang. Pada halaman Checkout, tentukan perkiraan waktu pengambilan dan lakukan pembayaran melalui QRIS.
               </p>
-            </li>
+            </div>
 
-            <li className="pt-4 space-y-1">
+            <div className="pt-4 space-y-1">
               <h3 className="text-sm font-bold text-navy">
                 Kapan pesanan saya bisa diambil?
               </h3>
               <p className="text-xs text-navy/70 leading-relaxed">
                 Kamu dapat memantau status pesanan di menu <strong>Status</strong>. Saat status berubah menjadi <em>"Sudah Siap"</em>, silakan menuju counter warung dan tunjukkan nomor antrean / kode pesanan pada struk pick up ke pelayan warung.
               </p>
-            </li>
+            </div>
 
-            <li className="pt-4 space-y-1">
+            <div className="pt-4 space-y-1">
               <h3 className="text-sm font-bold text-navy">
                 Metode pembayaran apa saja yang didukung?
               </h3>
               <p className="text-xs text-navy/70 leading-relaxed">
                 Saat ini KantinGO mendukung pembayaran praktis berbasis QRIS Nasional (GoPay, OVO, Dana, ShopeePay, BCA, Mandiri, BRI, BNI, dan seluruh m-banking).
               </p>
-            </li>
+            </div>
 
-            <li className="pt-4 space-y-1">
+            <div className="pt-4 space-y-1">
               <h3 className="text-sm font-bold text-navy">
                 Bagaimana jika ada kendala dengan pesanan?
               </h3>
               <p className="text-xs text-navy/70 leading-relaxed">
                 Kamu dapat langsung bertanya kepada mitra kantin bersangkutan di lokasi atau menghubungi layanan tim bantuan KantinGO melalui kanal di bawah ini.
               </p>
-            </li>
-          </ul>
+            </div>
+          </div>
 
           {/* Kontak Dukungan */}
           <div className="bg-surface rounded-2xl p-4 border border-blue-100 space-y-2">
@@ -84,7 +84,7 @@ export default function ProfileInfo() {
               </div>
             </div>
           </div>
-        </section>
+        </div>
       </div>
     );
   }
@@ -95,7 +95,7 @@ export default function ProfileInfo() {
       <div className="w-full max-w-xl mx-auto px-4 md:px-6 py-4 md:py-8 space-y-6 pb-24 md:pb-12 animate-fadeIn">
         <PageHeader title="Syarat & Ketentuan" backTo="/profile" />
 
-        <section className="bg-white border border-blue-100 rounded-3xl p-6 sm:p-8 shadow-soft space-y-5">
+        <div className="bg-white border border-blue-100 rounded-3xl p-6 sm:p-8 shadow-soft space-y-5">
           <div className="flex items-center gap-3 pb-3 border-b border-slate-100">
             <div className="w-10 h-10 rounded-2xl bg-surface text-primary flex items-center justify-center shrink-0">
               <FileText className="w-5 h-5 stroke-[2.5]" />
@@ -137,7 +137,7 @@ export default function ProfileInfo() {
               </p>
             </div>
           </div>
-        </section>
+        </div>
       </div>
     );
   }
@@ -147,7 +147,7 @@ export default function ProfileInfo() {
     <div className="w-full max-w-xl mx-auto px-4 md:px-6 py-4 md:py-8 space-y-6 pb-24 md:pb-12 animate-fadeIn">
       <PageHeader title="Tentang KantinGO" backTo="/profile" />
 
-      <section className="bg-white border border-blue-100 rounded-3xl p-6 sm:p-8 shadow-soft space-y-6 text-center">
+      <div className="bg-white border border-blue-100 rounded-3xl p-6 sm:p-8 shadow-soft space-y-6 text-center">
         {/* Logo Brand Besar */}
         <div className="space-y-2">
           <div className="w-20 h-20 rounded-3xl bg-primary text-white flex items-center justify-center mx-auto shadow-lg shadow-primary/25">
@@ -169,7 +169,7 @@ export default function ProfileInfo() {
             Melalui fitur pemesanan di awal (*pre-order*), estimasi waktu pick-up presisi, pembayaran QRIS instan, dan struk digital, mahasiswa dapat menikmati makanan favorit tanpa khawatir kehabisan waktu istirahat kuliah.
           </p>
         </div>
-      </section>
+      </div>
     </div>
   );
 }

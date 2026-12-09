@@ -129,7 +129,7 @@ export default function PartnerWarung() {
       </header>
 
       {/* 2. Konten Utama: 2 Kolom di Desktop */}
-      <div className="w-full max-w-6xl mx-auto px-4 md:px-6 lg:px-8 pt-5 md:pt-8 space-y-5">
+      <main className="w-full max-w-6xl mx-auto px-4 md:px-6 lg:px-8 pt-5 md:pt-8 space-y-5">
         {error && (
           <div className="p-3.5 rounded-2xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-medium flex items-center gap-2">
             <AlertCircle className="w-4 h-4 shrink-0" />
@@ -248,14 +248,10 @@ export default function PartnerWarung() {
                 </div>
 
                 <div>
-                  <label
-                    htmlFor="partner-warung-name"
-                    className="block text-xs font-semibold text-navy mb-1"
-                  >
+                  <label className="block text-xs font-semibold text-navy mb-1">
                     Nama Warung
                   </label>
                   <input
-                    id="partner-warung-name"
                     type="text"
                     required
                     value={name}
@@ -268,14 +264,10 @@ export default function PartnerWarung() {
                 </div>
 
                 <div>
-                  <label
-                    htmlFor="partner-warung-description"
-                    className="block text-xs font-semibold text-navy mb-1"
-                  >
+                  <label className="block text-xs font-semibold text-navy mb-1">
                     Deskripsi Warung
                   </label>
                   <textarea
-                    id="partner-warung-description"
                     rows={3}
                     value={description}
                     onChange={(e) => setDescription(e.target.value)}
@@ -289,14 +281,10 @@ export default function PartnerWarung() {
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                   <div>
-                    <label
-                      htmlFor="partner-warung-hours"
-                      className="block text-xs font-semibold text-navy mb-1"
-                    >
+                    <label className="block text-xs font-semibold text-navy mb-1">
                       Jam Buka
                     </label>
                     <input
-                      id="partner-warung-hours"
                       type="text"
                       value={openingHours}
                       onChange={(e) => setOpeningHours(e.target.value)}
@@ -309,14 +297,10 @@ export default function PartnerWarung() {
                   </div>
 
                   <div>
-                    <label
-                      htmlFor="partner-warung-estimated"
-                      className="block text-xs font-semibold text-navy mb-1"
-                    >
+                    <label className="block text-xs font-semibold text-navy mb-1">
                       Estimasi Siap (Menit)
                     </label>
                     <input
-                      id="partner-warung-estimated"
                       type="number"
                       min={1}
                       max={120}
@@ -331,14 +315,10 @@ export default function PartnerWarung() {
                 </div>
 
                 <div>
-                  <label
-                    htmlFor="partner-warung-location"
-                    className="block text-xs font-semibold text-navy mb-1"
-                  >
+                  <label className="block text-xs font-semibold text-navy mb-1">
                     Lokasi / Nomor Kios
                   </label>
                   <input
-                    id="partner-warung-location"
                     type="text"
                     value={location}
                     onChange={(e) => setLocation(e.target.value)}
@@ -366,7 +346,7 @@ export default function PartnerWarung() {
             </div>
           </div>
         )}
-      </div>
+      </main>
     </div>
   );
 }

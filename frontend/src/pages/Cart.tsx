@@ -101,7 +101,7 @@ export default function Cart() {
               </div>
             </div>
 
-            <ul className="divide-y divide-slate-100">
+            <div className="divide-y divide-slate-100">
               {group.items.map((item) => {
                 const addOnsTotal = (item.addOns || []).reduce(
                   (sum, a) => sum + (a.hargaTambahan || 0),
@@ -113,7 +113,7 @@ export default function Cart() {
                   "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=500&auto=format&fit=crop&q=80";
 
                 return (
-                  <li
+                  <div
                     key={item.id}
                     className="py-4 first:pt-0 last:pb-0 flex items-start gap-3.5 sm:gap-4"
                   >
@@ -178,10 +178,10 @@ export default function Cart() {
                         </span>
                       </div>
                     </div>
-                  </li>
+                  </div>
                 );
               })}
-            </ul>
+            </div>
           </section>
         ))}
       </div>

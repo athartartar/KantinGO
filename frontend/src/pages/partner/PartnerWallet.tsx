@@ -227,14 +227,14 @@ export default function PartnerWallet() {
 
   return (
     <div className="w-full max-w-6xl mx-auto px-4 md:px-6 lg:px-8 py-5 md:py-8 space-y-5">
-      <header>
+      <div>
         <h1 className="text-xl md:text-2xl font-black text-navy tracking-tight">
           Dompet & Pencairan
         </h1>
         <p className="text-xs text-navy/60">
           Pantau saldo masuk, atur rekening tujuan, dan tarik saldo warung.
         </p>
-      </header>
+      </div>
 
       {error && (
         <div className="p-3.5 rounded-2xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-medium flex items-center gap-2">
@@ -560,14 +560,10 @@ export default function PartnerWallet() {
           )}
 
           <div>
-            <label
-              htmlFor="partner-bank-name"
-              className="block text-xs font-semibold text-navy mb-1"
-            >
+            <label className="block text-xs font-semibold text-navy mb-1">
               Nama Bank / E-Wallet
             </label>
             <input
-              id="partner-bank-name"
               type="text"
               required
               value={bankName}
@@ -581,14 +577,10 @@ export default function PartnerWallet() {
           </div>
 
           <div>
-            <label
-              htmlFor="partner-account-holder"
-              className="block text-xs font-semibold text-navy mb-1"
-            >
+            <label className="block text-xs font-semibold text-navy mb-1">
               Nama Pemilik Rekening
             </label>
             <input
-              id="partner-account-holder"
               type="text"
               required
               value={accountHolder}
@@ -602,14 +594,10 @@ export default function PartnerWallet() {
           </div>
 
           <div>
-            <label
-              htmlFor="partner-account-number"
-              className="block text-xs font-semibold text-navy mb-1"
-            >
+            <label className="block text-xs font-semibold text-navy mb-1">
               Nomor Rekening Baru
             </label>
             <input
-              id="partner-account-number"
               type="text"
               required
               value={accountNumber}
@@ -652,14 +640,10 @@ export default function PartnerWallet() {
             </p>
 
             <div>
-              <label
-                htmlFor="partner-withdraw-amount"
-                className="block text-xs font-semibold text-navy mb-1"
-              >
+              <label className="block text-xs font-semibold text-navy mb-1">
                 Nominal Penarikan (Rp)
               </label>
               <input
-                id="partner-withdraw-amount"
                 type="number"
                 min={PAYOUT_MIN_AMOUNT}
                 max={availableBalance > 0 ? availableBalance : undefined}
@@ -728,27 +712,25 @@ export default function PartnerWallet() {
             </p>
           ) : (
             <div className="space-y-2.5">
-              <ul className="space-y-2.5">
-                {transactions.map((tx) => (
-                  <li
-                    key={tx.id}
-                    className="border border-slate-100 rounded-xl p-3.5 flex items-center justify-between gap-3 text-xs"
+              {transactions.map((tx) => (
+                <div
+                  key={tx.id}
+                  className="border border-slate-100 rounded-xl p-3.5 flex items-center justify-between gap-3 text-xs"
+                >
+                  <div>
+                    <p className="font-bold text-navy">{tx.description || tx.type}</p>
+                    <p className="text-[11px] text-navy/55">{tx.created_at}</p>
+                  </div>
+                  <span
+                    className={`font-black ${
+                      tx.direction === "credit" ? "text-emerald-600" : "text-rose-600"
+                    }`}
                   >
-                    <div>
-                      <p className="font-bold text-navy">{tx.description || tx.type}</p>
-                      <p className="text-[11px] text-navy/55">{tx.created_at}</p>
-                    </div>
-                    <span
-                      className={`font-black ${
-                        tx.direction === "credit" ? "text-emerald-600" : "text-rose-600"
-                      }`}
-                    >
-                      {tx.direction === "credit" ? "+" : "-"}
-                      {formatRupiah(Math.abs(Number(tx.amount ?? 0)))}
-                    </span>
-                  </li>
-                ))}
-              </ul>
+                    {tx.direction === "credit" ? "+" : "-"}
+                    {formatRupiah(Math.abs(Number(tx.amount ?? 0)))}
+                  </span>
+                </div>
+              ))}
 
               {txMeta && txMeta.last_page > 1 && (
                 <div className="flex items-center justify-between pt-2 text-xs">
@@ -783,25 +765,23 @@ export default function PartnerWallet() {
           </p>
         ) : (
           <div className="space-y-2.5">
-            <ul className="space-y-2.5">
-              {withdrawals.map((wd) => (
-                <li
-                  key={wd.id}
-                  className="border border-slate-100 rounded-xl p-3.5 flex items-center justify-between gap-3 text-xs"
-                >
-                  <div>
-                    <p className="font-bold text-navy">{wd.reference || `WD-${wd.id}`}</p>
-                    <p className="text-[11px] text-navy/55">
-                      Status: <span className="font-semibold">{wd.status}</span> •{" "}
-                      {wd.created_at}
-                    </p>
-                  </div>
-                  <span className="font-black text-navy">
-                    {formatRupiah(wd.amount ?? 0)}
-                  </span>
-                </li>
-              ))}
-            </ul>
+            {withdrawals.map((wd) => (
+              <div
+                key={wd.id}
+                className="border border-slate-100 rounded-xl p-3.5 flex items-center justify-between gap-3 text-xs"
+              >
+                <div>
+                  <p className="font-bold text-navy">{wd.reference || `WD-${wd.id}`}</p>
+                  <p className="text-[11px] text-navy/55">
+                    Status: <span className="font-semibold">{wd.status}</span> •{" "}
+                    {wd.created_at}
+                  </p>
+                </div>
+                <span className="font-black text-navy">
+                  {formatRupiah(wd.amount ?? 0)}
+                </span>
+              </div>
+            ))}
 
             {wdMeta && wdMeta.last_page > 1 && (
               <div className="flex items-center justify-between pt-2 text-xs">

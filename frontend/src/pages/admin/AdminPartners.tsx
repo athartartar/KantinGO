@@ -88,7 +88,7 @@ export default function AdminPartners() {
 
   return (
     <div className="space-y-5">
-      <header className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
         <div>
           <h1 className="text-lg sm:text-xl font-bold text-slate-900">Pengajuan Mitra</h1>
           <p className="text-xs sm:text-sm text-slate-500">
@@ -104,7 +104,7 @@ export default function AdminPartners() {
           <RefreshCw className={`w-3.5 h-3.5 ${loading ? "animate-spin" : ""}`} />
           <span>Muat Ulang</span>
         </button>
-      </header>
+      </div>
 
       <div className="flex gap-2 border-b border-slate-200 pb-2">
         {TABS.map((tab) => (
@@ -148,12 +148,12 @@ export default function AdminPartners() {
           </p>
         </div>
       ) : (
-        <ul className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           {items.map((item) => (
-            <li key={item.id}>
-              <article
-                className="h-full bg-white rounded-2xl border border-slate-200 p-4 flex flex-col justify-between gap-4 shadow-sm"
-              >
+            <div
+              key={item.id}
+              className="bg-white rounded-2xl border border-slate-200 p-4 flex flex-col justify-between gap-4 shadow-sm"
+            >
               <div className="space-y-1.5">
                 <div className="flex items-start justify-between gap-2">
                   <h2 className="font-bold text-slate-900 text-base">{item.name}</h2>
@@ -211,18 +211,13 @@ export default function AdminPartners() {
                   </button>
                 </div>
               )}
-              </article>
-            </li>
+            </div>
           ))}
-        </ul>
+        </div>
       )}
 
       {approveTarget && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          className="fixed inset-0 z-50 bg-slate-900/50 flex items-center justify-center p-4"
-        >
+        <div className="fixed inset-0 z-50 bg-slate-900/50 flex items-center justify-center p-4">
           <div className="bg-white rounded-2xl max-w-sm w-full p-5 space-y-4 shadow-xl">
             <h3 className="text-base font-bold text-slate-900">Setujui Mitra?</h3>
             <p className="text-xs text-slate-600">
@@ -254,11 +249,7 @@ export default function AdminPartners() {
       )}
 
       {rejectTarget && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          className="fixed inset-0 z-50 bg-slate-900/50 flex items-center justify-center p-4"
-        >
+        <div className="fixed inset-0 z-50 bg-slate-900/50 flex items-center justify-center p-4">
           <form
             onSubmit={handleConfirmReject}
             className="bg-white rounded-2xl max-w-sm w-full p-5 space-y-4 shadow-xl"

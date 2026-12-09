@@ -62,7 +62,7 @@ export default function SimulasiBayar() {
   };
 
   return (
-    <main className="min-h-dvh bg-surface flex items-center justify-center p-4">
+    <div className="min-h-dvh bg-surface flex items-center justify-center p-4">
       <div className="bg-white rounded-3xl shadow-card border border-blue-100 p-6 max-w-sm w-full space-y-5">
         <div className="flex items-center justify-between">
           <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-[11px] font-bold">
@@ -140,6 +140,6 @@ export default function SimulasiBayar() {
           </>
         )}
       </div>
-    </main>
+    </div>
   );
 }

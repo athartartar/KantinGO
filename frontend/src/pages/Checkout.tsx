@@ -261,7 +261,7 @@ export default function Checkout() {
       />
 
       {/* Grid Responsif: Mobile 1 Kolom, Desktop (lg) 2 Kolom */}
-      <main className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         {/* ==================================================== */}
         {/* KOLOM KIRI (lg:col-span-7): List Item + Waktu + Voucher */}
         {/* ==================================================== */}
@@ -309,7 +309,7 @@ export default function Checkout() {
                     </span>
                   </div>
 
-                  <ul className="divide-y divide-slate-100">
+                  <div className="divide-y divide-slate-100">
                     {group.items.map((item) => {
                 const addOnsPrice = (item.addOns || []).reduce(
                   (sum, a) => sum + (a.hargaTambahan || 0),
@@ -322,9 +322,9 @@ export default function Checkout() {
                   "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=500&auto=format&fit=crop&q=80";
 
                 return (
-                  <li key={item.id} className="py-4 first:pt-0 last:pb-0">
                   <article
-                    className="flex items-start gap-3.5 sm:gap-4"
+                    key={item.id}
+                    className="py-4 first:pt-0 last:pb-0 flex items-start gap-3.5 sm:gap-4"
                   >
                     {/* Thumbnail Menu */}
                     <div className="relative w-16 h-16 sm:w-20 sm:h-20 rounded-2xl overflow-hidden bg-slate-100 shrink-0 border border-blue-50">
@@ -403,10 +403,9 @@ export default function Checkout() {
                       </div>
                     </div>
                   </article>
-                  </li>
                 );
                     })}
-                  </ul>
+                  </div>
                 </div>
               ))}
             </div>
@@ -622,7 +621,7 @@ export default function Checkout() {
             </div>
           </section>
         </div>
-      </main>
+      </div>
 
       {/* ==================================================== */}
       {/* 6. Tombol Bayar Sticky Bawah (Khusus Layar Mobile) */}

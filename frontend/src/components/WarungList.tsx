@@ -41,19 +41,15 @@ export default function WarungList() {
           ))}
         </div>
       ) : (
-        <ul className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
           {displayWarungs.map((warung, index) => (
-            <li
+            <WarungCard
               key={warung.id}
-              className={index === 2 ? "hidden md:block" : ""}
-            >
-              <WarungCard
-                warung={warung}
-                className="flex h-full"
-              />
-            </li>
+              warung={warung}
+              className={index === 2 ? "hidden md:flex" : "flex"}
+            />
           ))}
-        </ul>
+        </div>
       )}
     </section>
   );
