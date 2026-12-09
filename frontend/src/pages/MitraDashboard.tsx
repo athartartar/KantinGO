@@ -49,7 +49,7 @@ export default function MitraDashboard() {
 
   if (!loading && warungStatus !== "approved") {
     return (
-      <div className="min-h-dvh bg-surface flex items-center justify-center p-4">
+      <main className="min-h-dvh bg-surface flex items-center justify-center p-4">
         <div className="bg-white rounded-3xl shadow-card p-8 max-w-md w-full text-center space-y-4">
           <div className="w-16 h-16 rounded-full bg-amber-100 text-amber-600 flex items-center justify-center mx-auto">
             {warungStatus === "rejected" ? (
@@ -75,7 +75,7 @@ export default function MitraDashboard() {
             <span>Keluar</span>
           </button>
         </div>
-      </div>
+      </main>
     );
   }
 

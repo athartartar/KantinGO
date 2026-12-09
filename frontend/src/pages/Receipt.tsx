@@ -61,7 +61,7 @@ export default function Receipt() {
   // 1. Order Tidak Ditemukan (Empty State)
   if (!order) {
     return (
-      <div className="w-full max-w-xl mx-auto px-4 md:px-6 py-8 md:py-16 space-y-6">
+      <main className="w-full max-w-xl mx-auto px-4 md:px-6 py-8 md:py-16 space-y-6">
         <PageHeader title="Struk Pick Up" backTo="/status" />
 
         <div className="bg-white border border-blue-100 rounded-3xl p-8 md:p-12 text-center space-y-4 shadow-soft">
@@ -85,7 +85,7 @@ export default function Receipt() {
             </Link>
           </div>
         </div>
-      </div>
+      </main>
     );
   }
 

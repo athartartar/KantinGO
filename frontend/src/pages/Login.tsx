@@ -120,7 +120,7 @@ export default function Login() {
 
   if (adminNotice) {
     return (
-      <div className="min-h-dvh bg-surface flex items-center justify-center p-4 md:p-8">
+      <main className="min-h-dvh bg-surface flex items-center justify-center p-4 md:p-8">
         <div className="bg-white rounded-3xl shadow-card p-6 md:p-10 max-w-md w-full text-center space-y-5">
           <div className="w-16 h-16 rounded-2xl bg-blue-50 text-primary flex items-center justify-center mx-auto">
             <ShieldAlert className="w-8 h-8" />
@@ -146,7 +146,7 @@ export default function Login() {
             </button>
           </div>
         </div>
-      </div>
+      </main>
     );
   }
 

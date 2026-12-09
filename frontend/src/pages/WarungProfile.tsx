@@ -63,7 +63,7 @@ export default function WarungProfile() {
 
   if (!warung) {
     return (
-      <div className="w-full max-w-5xl mx-auto px-4 md:px-6 py-8 md:py-16 text-center space-y-4">
+      <main className="w-full max-w-5xl mx-auto px-4 md:px-6 py-8 md:py-16 text-center space-y-4">
         <PageHeader title="Warung Tidak Ditemukan" backTo="/warung" />
         <div className="bg-white border border-blue-100 rounded-3xl p-8 max-w-md mx-auto shadow-soft space-y-3">
           <AlertCircle className="w-10 h-10 text-rose-500 mx-auto" />
@@ -80,7 +80,7 @@ export default function WarungProfile() {
             </Link>
           </div>
         </div>
-      </div>
+      </main>
     );
   }
 

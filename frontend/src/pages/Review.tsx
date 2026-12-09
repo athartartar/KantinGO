@@ -45,7 +45,7 @@ export default function Review() {
   // Order tidak ditemukan
   if (!order) {
     return (
-      <div className="w-full max-w-lg mx-auto px-4 md:px-6 py-8 md:py-16 space-y-6">
+      <main className="w-full max-w-lg mx-auto px-4 md:px-6 py-8 md:py-16 space-y-6">
         <PageHeader title="Beri Ulasan" backTo="/status" />
         <div className="bg-white border border-blue-100 rounded-3xl p-8 text-center space-y-4 shadow-soft">
           <div className="w-16 h-16 rounded-full bg-rose-50 text-rose-500 flex items-center justify-center mx-auto">
@@ -64,7 +64,7 @@ export default function Review() {
             </Link>
           </div>
         </div>
-      </div>
+      </main>
     );
   }
 

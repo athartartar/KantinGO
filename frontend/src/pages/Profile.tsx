@@ -47,9 +47,6 @@ export default function Profile() {
 
   return (
     <div className="w-full pb-24 md:pb-12 animate-fadeIn">
-      {/* ==================================================== */}
-      {/* 1. HEADER BIRU GAYA KANTINGO                         */}
-      {/* ==================================================== */}
       <header className="relative w-full bg-gradient-to-r from-primary via-primary to-blue-bright text-white rounded-b-[2rem] md:rounded-b-none shadow-md">
         <div className="w-full max-w-6xl mx-auto px-4 md:px-6 lg:px-8 pt-6 pb-6 md:pt-8 md:pb-8 flex items-end justify-between">
           <div>
@@ -63,16 +60,8 @@ export default function Profile() {
         </div>
       </header>
 
-      {/* ==================================================== */}
-      {/* 2. KONTEN UTAMA                                      */}
-      {/* Mobile: 1 kolom. Desktop (lg): 2 Kolom               */}
-      {/* (Kiri: Info & Ringkasan Sticky, Kanan: Daftar Menu)  */}
-      {/* ==================================================== */}
       <div className="w-full max-w-6xl mx-auto px-4 md:px-6 lg:px-8 pt-5 md:pt-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-          {/* ================================================ */}
-          {/* KOLOM KIRI (lg:col-span-5): Kartu Profil & Poin  */}
-          {/* ================================================ */}
           <div className="lg:col-span-5 space-y-5 lg:sticky lg:top-6">
             {/* Kartu Profil Utama */}
             <div className="bg-white border border-blue-100 rounded-3xl p-5 sm:p-6 shadow-soft flex items-center justify-between gap-4">

@@ -112,10 +112,10 @@ export default function MenuDetail() {
 
   if (isMenuError) {
     return (
-      <div className="min-h-dvh flex items-center justify-center p-4 bg-surface text-navy">
+      <main className="min-h-dvh flex items-center justify-center p-4 bg-surface text-navy">
         <div className="bg-white rounded-3xl p-8 text-center space-y-4 max-w-sm w-full shadow-soft border border-rose-100">
           <AlertCircle className="w-10 h-10 text-rose-500 mx-auto" />
-          <h2 className="text-xl font-bold text-navy">Gagal Memuat Menu</h2>
+          <h1 className="text-xl font-bold text-navy">Gagal Memuat Menu</h1>
           <p className="text-sm text-navy/60">
             Terjadi kendala saat mengambil detail menu dari server.
           </p>
@@ -137,7 +137,7 @@ export default function MenuDetail() {
             </button>
           </div>
         </div>
-      </div>
+      </main>
     );
   }
 
@@ -146,9 +146,9 @@ export default function MenuDetail() {
 
   if (!menu || isWarungMismatch) {
     return (
-      <div className="min-h-dvh flex items-center justify-center p-4 bg-surface text-navy">
+      <main className="min-h-dvh flex items-center justify-center p-4 bg-surface text-navy">
         <div className="bg-white rounded-3xl p-8 text-center space-y-4 max-w-sm w-full shadow-soft border border-blue-100">
-          <h2 className="text-xl font-bold text-navy">Menu Tidak Ditemukan</h2>
+          <h1 className="text-xl font-bold text-navy">Menu Tidak Ditemukan</h1>
           <p className="text-sm text-navy/60">
             Menu yang kamu cari tidak tersedia di warung ini.
           </p>
@@ -160,7 +160,7 @@ export default function MenuDetail() {
             Kembali ke Warung
           </button>
         </div>
-      </div>
+      </main>
     );
   }
 
