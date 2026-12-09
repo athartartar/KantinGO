@@ -32,31 +32,34 @@ export default function PartnerLayout() {
             </div>
           </div>
 
-          <nav aria-label="Navigasi Mitra Desktop" className="hidden md:flex items-center gap-1.5">
-            {PARTNER_NAV_ITEMS.map((item) => {
-              const Icon = item.icon;
-              return (
-                <NavLink
-                  key={item.to}
-                  to={item.to}
-                  end={item.end}
-                  className={({ isActive }) =>
-                    `inline-flex items-center gap-2 px-3.5 py-2 rounded-full text-sm transition-all ${
-                      isActive
-                        ? "text-lime bg-white/10 font-semibold"
-                        : "text-white/80 hover:text-white hover:bg-white/5 font-medium"
-                    }`
-                  }
-                >
-                  {({ isActive }) => (
-                    <>
-                      <Icon className={`w-4 h-4 ${isActive ? "text-lime" : ""}`} />
-                      <span>{item.label}</span>
-                    </>
-                  )}
-                </NavLink>
-              );
-            })}
+          <nav aria-label="Navigasi Mitra Desktop" className="hidden md:block">
+            <ul className="flex items-center gap-1.5">
+              {PARTNER_NAV_ITEMS.map((item) => {
+                const Icon = item.icon;
+                return (
+                  <li key={item.to}>
+                    <NavLink
+                      to={item.to}
+                      end={item.end}
+                      className={({ isActive }) =>
+                        `inline-flex items-center gap-2 px-3.5 py-2 rounded-full text-sm transition-all ${
+                          isActive
+                            ? "text-lime bg-white/10 font-semibold"
+                            : "text-white/80 hover:text-white hover:bg-white/5 font-medium"
+                        }`
+                      }
+                    >
+                      {({ isActive }) => (
+                        <>
+                          <Icon className={`w-4 h-4 ${isActive ? "text-lime" : ""}`} />
+                          <span>{item.label}</span>
+                        </>
+                      )}
+                    </NavLink>
+                  </li>
+                );
+              })}
+            </ul>
           </nav>
 
           <button
@@ -80,36 +83,37 @@ export default function PartnerLayout() {
         aria-label="Navigasi Bawah Mitra"
         className="md:hidden fixed bottom-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-md border-t border-slate-200/80 shadow-[0_-4px_20px_-6px_rgba(12,18,46,0.08)] pb-[env(safe-area-inset-bottom)]"
       >
-        <div className="max-w-lg mx-auto grid grid-cols-5 h-16 px-1">
+        <ul className="max-w-lg mx-auto grid grid-cols-5 h-16 px-1">
           {PARTNER_NAV_ITEMS.map((item) => {
             const Icon = item.icon;
             return (
-              <NavLink
-                key={item.to}
-                to={item.to}
-                end={item.end}
-                className={({ isActive }) =>
-                  `flex flex-col items-center justify-center gap-1 text-[11px] font-semibold transition-colors ${
-                    isActive ? "text-primary" : "text-navy/55 hover:text-navy"
-                  }`
-                }
-              >
-                {({ isActive }) => (
-                  <>
-                    <div
-                      className={`p-1.5 rounded-xl transition-all ${
-                        isActive ? "bg-blue-50 text-primary" : ""
-                      }`}
-                    >
-                      <Icon className="w-5 h-5" />
-                    </div>
-                    <span className="leading-none">{item.label}</span>
-                  </>
-                )}
-              </NavLink>
+              <li key={item.to} className="grid">
+                <NavLink
+                  to={item.to}
+                  end={item.end}
+                  className={({ isActive }) =>
+                    `flex flex-col items-center justify-center gap-1 text-[11px] font-semibold transition-colors ${
+                      isActive ? "text-primary" : "text-navy/55 hover:text-navy"
+                    }`
+                  }
+                >
+                  {({ isActive }) => (
+                    <>
+                      <div
+                        className={`p-1.5 rounded-xl transition-all ${
+                          isActive ? "bg-blue-50 text-primary" : ""
+                        }`}
+                      >
+                        <Icon className="w-5 h-5" />
+                      </div>
+                      <span className="leading-none">{item.label}</span>
+                    </>
+                  )}
+                </NavLink>
+              </li>
             );
           })}
-        </div>
+        </ul>
       </nav>
     </div>
   );
