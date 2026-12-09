@@ -412,10 +412,10 @@ export default function PaymentQris() {
         </div>
       )}
 
-      <div className="bg-white border border-blue-100 rounded-3xl p-5 md:p-8 shadow-soft">
+      <main className="bg-white border border-blue-100 rounded-3xl p-5 md:p-8 shadow-soft">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           <div className="lg:col-span-5 flex flex-col items-center text-center space-y-4">
-            <div className="relative w-full max-w-[280px] sm:max-w-[320px] bg-white p-4 rounded-3xl border-2 border-slate-200 shadow-md">
+            <figure className="relative w-full max-w-[280px] sm:max-w-[320px] bg-white p-4 rounded-3xl border-2 border-slate-200 shadow-md">
               <div className="border-b border-slate-100 pb-2 mb-2">
                 <p className="text-[11px] font-black tracking-widest text-navy uppercase">
                   QRIS • Pembayaran Nasional
@@ -477,11 +477,17 @@ export default function PaymentQris() {
                     </button>
                   </div>
                 ) : (
-                  <QRCodeSVG value={qrPayload || "https://kantingo.id"} size={210} className="w-full h-full" />
+                  <QRCodeSVG
+                    value={qrPayload || "https://kantingo.id"}
+                    size={210}
+                    className="w-full h-full"
+                    role="img"
+                    aria-label={`Kode QRIS pembayaran KantinGO untuk ${warungNama}`}
+                  />
                 )}
               </div>
 
-              <div className="flex items-center justify-between pt-2.5 px-1 text-[11px] text-navy/60">
+              <figcaption className="flex items-center justify-between pt-2.5 px-1 text-[11px] text-navy/60">
                 <span className="truncate max-w-[160px]">
                   {paymentCode ? `Kode: ${paymentCode.slice(0, 12)}...` : "NMID: ID1020304050607"}
                 </span>
@@ -493,8 +499,8 @@ export default function PaymentQris() {
                   <Copy className="w-3 h-3" />
                   <span>{copied ? "Disalin!" : "Salin"}</span>
                 </button>
-              </div>
-            </div>
+              </figcaption>
+            </figure>
 
             {qrPayload && paymentStatus === "pending" && !isExpired && (
               <a
@@ -635,7 +641,7 @@ export default function PaymentQris() {
             </div>
           </div>
         </div>
-      </div>
+      </main>
 
       {isCancelModalOpen && (
         <div

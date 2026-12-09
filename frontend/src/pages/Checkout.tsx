@@ -261,7 +261,7 @@ export default function Checkout() {
       />
 
       {/* Grid Responsif: Mobile 1 Kolom, Desktop (lg) 2 Kolom */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <main className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         {/* ==================================================== */}
         {/* KOLOM KIRI (lg:col-span-7): List Item + Waktu + Voucher */}
         {/* ==================================================== */}
@@ -309,7 +309,7 @@ export default function Checkout() {
                     </span>
                   </div>
 
-                  <div className="divide-y divide-slate-100">
+                  <ul className="divide-y divide-slate-100">
                     {group.items.map((item) => {
                 const addOnsPrice = (item.addOns || []).reduce(
                   (sum, a) => sum + (a.hargaTambahan || 0),
@@ -322,9 +322,9 @@ export default function Checkout() {
                   "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=500&auto=format&fit=crop&q=80";
 
                 return (
+                  <li key={item.id} className="py-4 first:pt-0 last:pb-0">
                   <article
-                    key={item.id}
-                    className="py-4 first:pt-0 last:pb-0 flex items-start gap-3.5 sm:gap-4"
+                    className="flex items-start gap-3.5 sm:gap-4"
                   >
                     {/* Thumbnail Menu */}
                     <div className="relative w-16 h-16 sm:w-20 sm:h-20 rounded-2xl overflow-hidden bg-slate-100 shrink-0 border border-blue-50">
@@ -403,16 +403,18 @@ export default function Checkout() {
                       </div>
                     </div>
                   </article>
+                  </li>
                 );
                     })}
-                  </div>
+                  </ul>
                 </div>
               ))}
             </div>
           </section>
 
           {/* 3. Section Waktu Pengambilan dengan 4 Pill */}
-          <section className="bg-white rounded-3xl p-5 md:p-6 border border-blue-100 shadow-soft space-y-3.5">
+          <fieldset className="bg-white rounded-3xl p-5 md:p-6 border border-blue-100 shadow-soft space-y-3.5">
+            <legend className="sr-only">Waktu Pengambilan</legend>
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <Clock className="w-4 h-4 text-primary" />
@@ -434,6 +436,7 @@ export default function Checkout() {
                   <button
                     key={pill.id}
                     type="button"
+                    aria-pressed={isSelected}
                     onClick={() => setSelectedPill(pill.id)}
                     className={`p-3 rounded-2xl text-center transition-all cursor-pointer flex flex-col items-center justify-center gap-1 active:scale-95 ${
                       isSelected
@@ -449,6 +452,7 @@ export default function Checkout() {
               {/* Pill 4: Atur Waktu (Style Outline) */}
               <button
                 type="button"
+                aria-pressed={selectedPill === 4}
                 onClick={() => {
                   setTimePickerInput(customTime || formatOffsetTime(15));
                   setIsTimePickerOpen(true);
@@ -474,7 +478,7 @@ export default function Checkout() {
                 {selectedPickupTimeDisplay}
               </strong>
             </p>
-          </section>
+          </fieldset>
 
           {/* 4. Section Voucher */}
           <section className="bg-white rounded-3xl p-5 md:p-6 border border-blue-100 shadow-soft space-y-3">
@@ -621,7 +625,7 @@ export default function Checkout() {
             </div>
           </section>
         </div>
-      </div>
+      </main>
 
       {/* ==================================================== */}
       {/* 6. Tombol Bayar Sticky Bawah (Khusus Layar Mobile) */}
