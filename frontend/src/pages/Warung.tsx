@@ -62,7 +62,7 @@ export default function Warung() {
         </ul>
       ) : (
         /* Empty State */
-        <div className="bg-white border border-blue-100 rounded-3xl p-8 md:p-12 text-center space-y-4 shadow-soft max-w-md mx-auto my-6">
+        <section className="bg-white border border-blue-100 rounded-3xl p-8 md:p-12 text-center space-y-4 shadow-soft max-w-md mx-auto my-6">
           <div className="w-16 h-16 rounded-full bg-surface text-primary flex items-center justify-center mx-auto">
             <UtensilsCrossed className="w-8 h-8 stroke-[2]" />
           </div>
@@ -83,7 +83,7 @@ export default function Warung() {
               <span>Lihat Semua Warung</span>
             </Link>
           </div>
-        </div>
+        </section>
       )}
 
       <FloatingCartButton />

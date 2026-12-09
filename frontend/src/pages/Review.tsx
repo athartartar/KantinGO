@@ -128,7 +128,7 @@ export default function Review() {
       {/* ==================================================== */}
       <form onSubmit={handleSubmit} className="space-y-6">
         {/* 1. Kartu Warung & Ringkasan Pesanan */}
-        <div className="bg-white border border-blue-100 rounded-3xl p-5 shadow-soft flex items-center gap-4">
+        <section className="bg-white border border-blue-100 rounded-3xl p-5 shadow-soft flex items-center gap-4">
           <div className="relative w-16 h-16 sm:w-18 sm:h-18 rounded-2xl overflow-hidden bg-slate-100 shrink-0 border border-blue-100 shadow-xs">
             <img
               src={warungLogo}
@@ -154,10 +154,10 @@ export default function Review() {
               <span className="truncate text-navy/50">{itemSummary}</span>
             </div>
           </div>
-        </div>
+        </section>
 
         {/* 2. Rating 5 Bintang Interaktif */}
-        <div className="bg-white border border-blue-100 rounded-3xl p-6 shadow-soft text-center space-y-3">
+        <section className="bg-white border border-blue-100 rounded-3xl p-6 shadow-soft text-center space-y-3">
           <span className="text-xs font-bold uppercase tracking-wider text-navy/60 block">
             Bagaimana Rasa & Pelayanannya?
           </span>
@@ -168,10 +168,10 @@ export default function Review() {
             size="lg"
             showLabel={true}
           />
-        </div>
+        </section>
 
         {/* 3. Textarea Ulasan Opsional */}
-        <div className="bg-white border border-blue-100 rounded-3xl p-5 shadow-soft space-y-2">
+        <section className="bg-white border border-blue-100 rounded-3xl p-5 shadow-soft space-y-2">
           <label
             htmlFor="komentar-ulasan"
             className="text-xs font-bold uppercase tracking-wider text-navy/60 block"
@@ -196,7 +196,7 @@ export default function Review() {
               <span>/300</span>
             </div>
           </div>
-        </div>
+        </section>
 
         {/* 4. Tombol "Kirim Ulasan" Pill Full-Width */}
         <div>

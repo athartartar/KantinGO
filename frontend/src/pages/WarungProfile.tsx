@@ -148,7 +148,7 @@ export default function WarungProfile() {
       </section>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        <div className="lg:col-span-5 space-y-6 lg:sticky lg:top-6">
+        <aside className="lg:col-span-5 space-y-6 lg:sticky lg:top-6">
           {/* Kartu Deskripsi Warung */}
           <section className="bg-white border border-blue-100 rounded-3xl p-5 md:p-6 shadow-soft space-y-4">
             <h2 className="text-base font-bold text-navy flex items-center gap-2">
@@ -247,7 +247,7 @@ export default function WarungProfile() {
               </div>
             </div>
           </section>
-        </div>
+        </aside>
 
 
         <section

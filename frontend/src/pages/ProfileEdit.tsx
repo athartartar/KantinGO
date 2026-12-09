@@ -61,7 +61,7 @@ export default function ProfileEdit() {
       )}
 
       {/* Card Form Edit Profil */}
-      <div className="bg-white border border-blue-100 rounded-3xl p-6 sm:p-8 shadow-soft">
+      <section className="bg-white border border-blue-100 rounded-3xl p-6 sm:p-8 shadow-soft">
         <form onSubmit={handleSubmit} className="space-y-5">
           {/* Avatar Preview */}
           <div className="flex flex-col items-center justify-center text-center pb-2">
@@ -149,7 +149,7 @@ export default function ProfileEdit() {
             </button>
           </div>
         </form>
-      </div>
+      </section>
     </div>
   );
 }

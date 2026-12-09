@@ -149,7 +149,7 @@ export default function Notifications() {
       {/* Content */}
       <div className="w-full max-w-2xl mx-auto px-4 py-4 pb-24 space-y-4">
         {notifications.length === 0 ? (
-          <div className="flex flex-col items-center justify-center py-20 text-center">
+          <section className="flex flex-col items-center justify-center py-20 text-center">
             <div className="w-16 h-16 rounded-full bg-surface flex items-center justify-center mb-4">
               <Bell className="w-8 h-8 text-primary/40" />
             </div>
@@ -157,7 +157,7 @@ export default function Notifications() {
             <p className="text-sm text-navy/60 mt-1">
               Notifikasi pesananmu akan muncul di sini
             </p>
-          </div>
+          </section>
         ) : (
           <>
             {todayNotifs.length > 0 && (

@@ -76,7 +76,7 @@ export default function ProfileReviews() {
           ))}
         </ul>
       ) : (
-        <div className="bg-white border border-blue-100 rounded-3xl p-8 sm:p-12 text-center space-y-4 shadow-soft">
+        <section className="bg-white border border-blue-100 rounded-3xl p-8 sm:p-12 text-center space-y-4 shadow-soft">
           <div className="w-16 h-16 rounded-full bg-surface text-primary flex items-center justify-center mx-auto shadow-inner">
             <MessageSquare className="w-8 h-8 stroke-[1.75]" />
           </div>
@@ -86,7 +86,7 @@ export default function ProfileReviews() {
               Ulasan yang Anda berikan setelah pesanan selesai akan tampil di sini.
             </p>
           </div>
-        </div>
+        </section>
       )}
     </div>
   );

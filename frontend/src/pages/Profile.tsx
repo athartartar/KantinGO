@@ -62,9 +62,9 @@ export default function Profile() {
 
       <div className="w-full max-w-6xl mx-auto px-4 md:px-6 lg:px-8 pt-5 md:pt-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-          <div className="lg:col-span-5 space-y-5 lg:sticky lg:top-6">
+          <aside className="lg:col-span-5 space-y-5 lg:sticky lg:top-6">
             {/* Kartu Profil Utama */}
-            <div className="bg-white border border-blue-100 rounded-3xl p-5 sm:p-6 shadow-soft flex items-center justify-between gap-4">
+            <section className="bg-white border border-blue-100 rounded-3xl p-5 sm:p-6 shadow-soft flex items-center justify-between gap-4">
               <div className="flex items-center gap-3.5 sm:gap-4 min-w-0">
                 {/* Avatar Kotak Rounded */}
                 <div className="relative w-16 h-16 sm:w-18 sm:h-18 rounded-2xl sm:rounded-3xl overflow-hidden bg-surface border-2 border-primary/20 shadow-xs flex items-center justify-center shrink-0">
@@ -105,10 +105,10 @@ export default function Profile() {
               >
                 <Edit3 className="w-4 h-4" />
               </Link>
-            </div>
+            </section>
 
             {/* Ringkasan Singkat: Poin & Pesanan Selesai */}
-            <div className="grid grid-cols-2 gap-3.5">
+            <section className="grid grid-cols-2 gap-3.5">
               {/* Poin Reward */}
               <Link
                 to="/voucher"
@@ -155,8 +155,8 @@ export default function Profile() {
                   </span>
                 </div>
               </Link>
-            </div>
-          </div>
+            </section>
+          </aside>
 
           {/* ================================================ */}
           {/* KOLOM KANAN (lg:col-span-7): Daftar Menu Profil  */}

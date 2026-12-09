@@ -267,7 +267,7 @@ export default function Checkout() {
         {/* ==================================================== */}
         <div className="lg:col-span-7 space-y-6">
           {/* Header Ringkasan Multi-Warung */}
-          <div className="bg-primary text-white rounded-3xl p-4 md:p-5 shadow-soft flex items-center justify-between gap-3">
+          <section className="bg-primary text-white rounded-3xl p-4 md:p-5 shadow-soft flex items-center justify-between gap-3">
             <div className="flex items-center gap-3 min-w-0">
               <div className="w-10 h-10 rounded-2xl bg-white/20 backdrop-blur-xs flex items-center justify-center shrink-0">
                 <Store className="w-5 h-5 text-lime" />
@@ -284,7 +284,7 @@ export default function Checkout() {
             <span className="text-xs font-bold bg-lime text-navy px-3 py-1 rounded-full shrink-0">
               {warungCount} Warung · {totalItem} Menu
             </span>
-          </div>
+          </section>
 
           {/* 2. List Item Cart (Kartu) */}
           <section className="bg-white rounded-3xl p-5 md:p-6 border border-blue-100 shadow-soft space-y-4">
@@ -547,7 +547,7 @@ export default function Checkout() {
         {/* ==================================================== */}
         {/* KOLOM KANAN (lg:col-span-5): Ringkasan Sticky & Bayar */}
         {/* ==================================================== */}
-        <div className="lg:col-span-5 space-y-5 lg:sticky lg:top-24">
+        <aside className="lg:col-span-5 space-y-5 lg:sticky lg:top-24">
           {/* 5. Kartu Ringkasan Pembayaran */}
           <section className="bg-white rounded-3xl p-5 md:p-6 border border-blue-100 shadow-soft space-y-4">
             <div className="flex items-center gap-2 pb-2 border-b border-slate-100">
@@ -624,7 +624,7 @@ export default function Checkout() {
               </button>
             </div>
           </section>
-        </div>
+        </aside>
       </main>
 
       {/* ==================================================== */}

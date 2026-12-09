@@ -516,7 +516,7 @@ export default function PaymentQris() {
           </div>
 
           <div className="lg:col-span-7 space-y-5">
-            <div className="bg-surface rounded-2xl p-5 border border-blue-100 space-y-3.5">
+            <section className="bg-surface rounded-2xl p-5 border border-blue-100 space-y-3.5">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div
                   className={`inline-flex items-center gap-2 text-xs font-bold px-3 py-1.5 rounded-full border ${
@@ -591,9 +591,9 @@ export default function PaymentQris() {
                   <span>Pengambilan: <strong className="font-semibold text-navy">{pickupTime}</strong></span>
                 </span>
               </div>
-            </div>
+            </section>
 
-            <div className="bg-white rounded-2xl p-4 border border-slate-200 text-xs text-navy/80 space-y-1.5">
+            <section className="bg-white rounded-2xl p-4 border border-slate-200 text-xs text-navy/80 space-y-1.5">
               <div className="flex items-center gap-1.5 font-bold text-navy text-xs">
                 <ShieldCheck className="w-4 h-4 text-emerald-600" />
                 <span>Petunjuk Pembayaran:</span>
@@ -601,7 +601,7 @@ export default function PaymentQris() {
               <p className="text-navy/60 leading-relaxed text-[11px]">
                 Pindai QR atau buka halaman simulasi pembayaran. Status pembayaran diperbarui otomatis setiap 5 detik saat halaman aktif.
               </p>
-            </div>
+            </section>
 
             <div className="space-y-3 pt-1">
               <div className="bg-amber-50 border border-amber-200/80 rounded-2xl p-3 flex items-start gap-2.5">

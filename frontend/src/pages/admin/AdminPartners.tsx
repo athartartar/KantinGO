@@ -147,12 +147,12 @@ export default function AdminPartners() {
           </button>
         </div>
       ) : items.length === 0 ? (
-        <div className="bg-white rounded-2xl border border-slate-200 p-10 text-center space-y-2">
+        <section className="bg-white rounded-2xl border border-slate-200 p-10 text-center space-y-2">
           <Store className="w-8 h-8 text-slate-300 mx-auto" />
           <p className="text-sm font-semibold text-slate-700">
             Tidak ada pengajuan dengan status {activeTab}.
           </p>
-        </div>
+        </section>
       ) : (
         <ul className="grid grid-cols-1 md:grid-cols-2 gap-4">
           {items.map((item) => (

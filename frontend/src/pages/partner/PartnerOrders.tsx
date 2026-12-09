@@ -162,14 +162,14 @@ export default function PartnerOrders() {
           <Loader2 className="w-7 h-7 animate-spin text-primary" />
         </div>
       ) : orders.length === 0 ? (
-        <div className="bg-white rounded-3xl p-10 text-center shadow-xs border border-slate-100 space-y-2">
+        <section className="bg-white rounded-3xl p-10 text-center shadow-xs border border-slate-100 space-y-2">
           <p className="text-sm font-bold text-navy">
             Tidak ada pesanan dengan status "{TABS.find((t) => t.key === activeTab)?.label}"
           </p>
           <p className="text-xs text-navy/55">
             Pesanan akan muncul di tab ini sesuai progresnya.
           </p>
-        </div>
+        </section>
       ) : (
         <ul className="space-y-3.5">
           {orders.map((ord) => (

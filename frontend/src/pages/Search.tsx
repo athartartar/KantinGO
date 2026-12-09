@@ -142,7 +142,7 @@ export default function Search() {
           </div>
         ) : (
           /* Empty State Pencarian */
-          <div className="bg-white border border-blue-100 rounded-3xl p-10 md:p-14 text-center space-y-4 shadow-soft max-w-md mx-auto my-6">
+          <section className="bg-white border border-blue-100 rounded-3xl p-10 md:p-14 text-center space-y-4 shadow-soft max-w-md mx-auto my-6">
             <div className="w-16 h-16 rounded-full bg-surface text-primary flex items-center justify-center mx-auto">
               <SearchX className="w-8 h-8 stroke-[2]" aria-hidden="true" />
             </div>
@@ -154,11 +154,11 @@ export default function Search() {
                 Tidak ada menu atau warung yang cocok dengan kata kunci &quot;{query}&quot;. Silakan coba kata kunci lain.
               </p>
             </div>
-          </div>
+          </section>
         )
       ) : (
         /* Rekomendasi Awal Pencarian */
-        <div className="text-center py-10 space-y-4 text-navy/60">
+        <section className="text-center py-10 space-y-4 text-navy/60">
           <p className="text-sm">Ketik nama makanan, minuman, atau warung untuk mulai mencari.</p>
           <ul className="flex flex-wrap items-center justify-center gap-2 max-w-md mx-auto">
             {["Ayam Geprek", "Nasi Goreng", "Kopi Susu", "Soto", "Mendoan"].map((tag) => (
@@ -173,7 +173,7 @@ export default function Search() {
               </li>
             ))}
           </ul>
-        </div>
+        </section>
       )}
 
       <FloatingCartButton />

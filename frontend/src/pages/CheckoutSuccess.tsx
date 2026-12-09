@@ -169,7 +169,7 @@ export default function CheckoutSuccess() {
 
   return (
     <main className="min-h-dvh bg-surface flex items-center justify-center p-4 md:p-6 lg:p-8">
-      <div className="bg-white border border-blue-100 rounded-3xl p-6 md:p-10 text-center space-y-6 max-w-xl w-full shadow-soft animate-scaleUp">
+      <section className="bg-white border border-blue-100 rounded-3xl p-6 md:p-10 text-center space-y-6 max-w-xl w-full shadow-soft animate-scaleUp">
         <div className="relative w-20 h-20 md:w-24 md:h-24 mx-auto flex items-center justify-center">
           <div className="absolute inset-0 rounded-full bg-emerald-400/20 animate-ping" />
           <div className="relative w-20 h-20 md:w-24 md:h-24 rounded-full bg-emerald-500 text-white flex items-center justify-center shadow-lg shadow-emerald-500/25 ring-8 ring-emerald-50">
@@ -318,7 +318,7 @@ export default function CheckoutSuccess() {
             <span>Kembali ke Beranda</span>
           </Link>
         </div>
-      </div>
+      </section>
     </main>
   );
 }

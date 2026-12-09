@@ -424,7 +424,7 @@ export default function Status() {
           </ul>
         ) : (
           /* Empty State Bersih Sesuai Kategori */
-          <div className="bg-white border border-blue-100 rounded-3xl p-8 md:p-14 text-center space-y-4 max-w-md mx-auto shadow-soft animate-fadeIn">
+          <section className="bg-white border border-blue-100 rounded-3xl p-8 md:p-14 text-center space-y-4 max-w-md mx-auto shadow-soft animate-fadeIn">
             <div className="w-16 h-16 rounded-full bg-surface text-primary flex items-center justify-center mx-auto shadow-inner">
               <Package className="w-8 h-8 stroke-[1.75]" />
             </div>
@@ -453,7 +453,7 @@ export default function Status() {
                 Pesan Makanan Sekarang
               </Link>
             </div>
-          </div>
+          </section>
         )}
       </div>
     </div>

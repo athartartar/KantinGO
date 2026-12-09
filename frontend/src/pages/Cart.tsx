@@ -25,7 +25,7 @@ export default function Cart() {
           </div>
         )}
 
-        <div className="bg-white border border-blue-100 rounded-3xl p-10 md:p-14 text-center space-y-4 shadow-soft max-w-md mx-auto">
+        <section className="bg-white border border-blue-100 rounded-3xl p-10 md:p-14 text-center space-y-4 shadow-soft max-w-md mx-auto">
           <div className="w-16 h-16 rounded-full bg-surface text-primary flex items-center justify-center mx-auto">
             <ShoppingBag className="w-8 h-8 stroke-[2]" aria-hidden="true" />
           </div>
@@ -44,7 +44,7 @@ export default function Cart() {
               <ArrowRight className="w-4 h-4 stroke-[2.5]" />
             </Link>
           </div>
-        </div>
+        </section>
       </div>
     );
   }
@@ -186,7 +186,7 @@ export default function Cart() {
         ))}
       </div>
 
-      <div className="bg-white rounded-3xl p-5 md:p-6 border border-blue-100 shadow-soft flex flex-col sm:flex-row items-center justify-between gap-4">
+      <section className="bg-white rounded-3xl p-5 md:p-6 border border-blue-100 shadow-soft flex flex-col sm:flex-row items-center justify-between gap-4">
         <div>
           <p className="text-xs text-navy/60">
             Total {totalItem} menu dari {groups.length} warung
@@ -204,7 +204,7 @@ export default function Cart() {
           <span>Lanjut ke Checkout</span>
           <ArrowRight className="w-4 h-4 stroke-[2.5]" />
         </button>
-      </div>
+      </section>
     </div>
   );
 }

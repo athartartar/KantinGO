@@ -492,7 +492,7 @@ export default function MenuDetail() {
             </section>
 
             {/* Desktop Panel Aksi & Ringkasan Harga (Hanya tampil di Desktop lg) */}
-            <div className="hidden lg:block bg-white rounded-3xl p-6 border border-blue-100 shadow-soft space-y-4">
+            <aside className="hidden lg:block bg-white rounded-3xl p-6 border border-blue-100 shadow-soft space-y-4">
               <div className="flex items-center justify-between pb-3 border-b border-slate-100">
                 <span className="text-sm font-semibold text-navy/70">
                   Jumlah Pesanan
@@ -522,7 +522,7 @@ export default function MenuDetail() {
                 <ShoppingBag className="w-5 h-5 stroke-[2.5]" />
                 <span>Tambah ke Keranjang • {formatRupiah(totalPrice)}</span>
               </button>
-            </div>
+            </aside>
           </div>
         </div>
       </main>

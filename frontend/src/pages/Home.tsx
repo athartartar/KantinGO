@@ -110,7 +110,7 @@ export default function Home() {
             {hasResults ? (
               <div className="space-y-8">
                 {matchingMenus.length > 0 && (
-                  <div className="space-y-4">
+                  <section className="space-y-4">
                     <div className="flex items-center justify-between">
                       <h3 className="text-lg md:text-xl font-bold text-navy flex items-center gap-2">
                         <Utensils className="w-5 h-5 text-primary" aria-hidden="true" />
@@ -164,11 +164,11 @@ export default function Home() {
                         </li>
                       ))}
                     </ul>
-                  </div>
+                  </section>
                 )}
 
                 {matchingWarungs.length > 0 && (
-                  <div className="space-y-4">
+                  <section className="space-y-4">
                     <div className="flex items-center justify-between">
                       <h3 className="text-lg md:text-xl font-bold text-navy flex items-center gap-2">
                         <span>Warung Kantin ({matchingWarungs.length})</span>
@@ -182,11 +182,11 @@ export default function Home() {
                         </li>
                       ))}
                     </ul>
-                  </div>
+                  </section>
                 )}
               </div>
             ) : (
-              <div
+              <section
                 role="status"
                 className="bg-white border border-blue-100 rounded-3xl p-10 md:p-14 text-center space-y-4 shadow-soft max-w-md mx-auto my-6"
               >
@@ -211,7 +211,7 @@ export default function Home() {
                     <span>Kembali ke Beranda</span>
                   </button>
                 </div>
-              </div>
+              </section>
             )}
           </section>
         ) : (

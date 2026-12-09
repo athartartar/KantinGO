@@ -151,7 +151,7 @@ export default function PartnerWarung() {
         ) : (
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
             {/* Kolom Kiri: Kartu Ringkasan Warung */}
-            <div className="lg:col-span-5 space-y-5 lg:sticky lg:top-24">
+            <aside className="lg:col-span-5 space-y-5 lg:sticky lg:top-24">
               <div className="bg-white border border-blue-100 rounded-3xl p-5 sm:p-6 shadow-soft flex items-center gap-4">
                 <div className="w-16 h-16 sm:w-18 sm:h-18 rounded-2xl sm:rounded-3xl overflow-hidden bg-surface border-2 border-primary/20 shadow-xs flex items-center justify-center shrink-0">
                   {photoPreview ? (
@@ -210,10 +210,10 @@ export default function PartnerWarung() {
                   </p>
                 </div>
               </div>
-            </div>
+            </aside>
 
             {/* Kolom Kanan: Form Edit Profil Warung */}
-            <div className="lg:col-span-7 space-y-2.5">
+            <section className="lg:col-span-7 space-y-2.5">
               <h2 className="text-xs font-bold text-navy/50 uppercase tracking-wider px-1">
                 Informasi Warung
               </h2>
@@ -363,7 +363,7 @@ export default function PartnerWarung() {
                   <span>Simpan Profil Warung</span>
                 </button>
               </form>
-            </div>
+            </section>
           </div>
         )}
       </div>

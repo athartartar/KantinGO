@@ -362,7 +362,7 @@ export default function PartnerMenus() {
           <Loader2 className="w-7 h-7 animate-spin text-primary" />
         </div>
       ) : menus.length === 0 ? (
-        <div className="bg-white rounded-3xl p-10 text-center shadow-xs border border-slate-100 space-y-3">
+        <section className="bg-white rounded-3xl p-10 text-center shadow-xs border border-slate-100 space-y-3">
           <div className="w-14 h-14 rounded-2xl bg-blue-50 text-primary flex items-center justify-center mx-auto">
             <UtensilsCrossed className="w-7 h-7" />
           </div>
@@ -370,7 +370,7 @@ export default function PartnerMenus() {
           <p className="text-xs text-navy/55">
             Tambahkan menu pertama agar pembeli bisa mulai memesan.
           </p>
-        </div>
+        </section>
       ) : (
         <ul className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
           {menus.map((menu) => (

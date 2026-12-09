@@ -179,7 +179,7 @@ export default function Receipt() {
       {/* ==================================================== */}
       {/* KARTU STRUK UTAMA (Mengikuti Wireframe Struk Pick Up) */}
       {/* ==================================================== */}
-      <div className="bg-white border border-blue-100 rounded-3xl shadow-soft overflow-hidden transition-all">
+      <article className="bg-white border border-blue-100 rounded-3xl shadow-soft overflow-hidden transition-all">
         {/* Strip Judul di Atas: Nama Warung */}
         <div className="bg-gradient-to-r from-primary via-primary to-blue-bright text-white p-4 sm:p-5 flex items-center justify-between">
           <div className="flex items-center gap-2.5 min-w-0">
@@ -215,7 +215,7 @@ export default function Receipt() {
         {/* Badan Struk */}
         <div className="p-5 sm:p-6 space-y-5">
           {/* 1. Kode Pesanan Besar & Waktu Pengambilan */}
-          <div className="bg-surface rounded-2xl p-4 text-center space-y-1.5 border border-blue-100/70">
+          <section className="bg-surface rounded-2xl p-4 text-center space-y-1.5 border border-blue-100/70">
             <span className="text-[11px] font-bold text-navy/50 uppercase tracking-widest block">
               Nomor Antrean / Kode Pesanan
             </span>
@@ -231,10 +231,10 @@ export default function Receipt() {
                 </strong>
               </span>
             </div>
-          </div>
+          </section>
 
           {/* 2. Daftar Item Pesanan */}
-          <div className="space-y-3">
+          <section className="space-y-3">
             <h3 className="text-xs font-extrabold uppercase tracking-wider text-navy/60">
               Daftar Menu ({order.items.length})
             </h3>
@@ -281,13 +281,13 @@ export default function Receipt() {
                 );
               })}
             </ul>
-          </div>
+          </section>
 
           {/* Garis Putus-putus Ala Struk Belanja */}
           <div className="border-t-2 border-dashed border-slate-200 -mx-5 sm:-mx-6" />
 
           {/* 3. Rincian Biaya (Subtotal, Diskon, Layanan, Total) */}
-          <div className="space-y-2 text-xs sm:text-sm text-navy/70">
+          <section className="space-y-2 text-xs sm:text-sm text-navy/70">
             <div className="flex justify-between items-center">
               <span>Subtotal</span>
               <span className="font-semibold text-navy">
@@ -323,7 +323,7 @@ export default function Receipt() {
                 {formatRupiah(order.total)}
               </span>
             </div>
-          </div>
+          </section>
 
           {/* 4. Banner Status Detail */}
           <div
@@ -378,7 +378,7 @@ export default function Receipt() {
             )}
           </div>
         </div>
-      </div>
+      </article>
 
       {/* ==================================================== */}
       {/* TOMBOL AKSI UTAMA PILL FULL-WIDTH                    */}
